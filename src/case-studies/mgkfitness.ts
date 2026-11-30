@@ -18,6 +18,7 @@
 // set. `npm run mgk` lists newer ones. Re-check the competitors' prices too.
 import stats from '@/data/mgk-stats.json'
 import { liveOn } from '@/workbench/apps'
+import { IMG } from '@/workbench/parts'
 import type { CaseStudy } from './types'
 
 /** "Run is live on the App Store and Google Play, and Lift on …", from the stores, never typed. */
@@ -35,7 +36,7 @@ export const MGKFITNESS: CaseStudy = {
   lastAdrRead: 'Run 0049 and Lift 0004',
   source: 'the MGKFitness repo',
   shot: {
-    img: 'site-mgkfitness', w: 1000, h: 625,
+    src: IMG('site-mgkfitness'), w: 1280, h: 800,
     alt: 'The MGKFitness website, introducing Run and Lift on one account',
     caption: 'mgkfitness.mgkcodes.com: two apps, one account.',
   },

@@ -156,6 +156,7 @@ scripts/fetch-stores.mjs   checks the App Store and Google Play: `npm run stores
 scripts/fetch-frunt.mjs    counts frunt's figures from its repo: `npm run frunt`
 scripts/fetch-mgk.mjs      counts MGKFitness's figures from its public repo: `npm run mgk`
 scripts/fetch-screens.mjs  reads the products' screens: `npm run screens`
+scripts/capture-sites.mjs  photographs the two product websites on the board (by hand): `npm run sites`
 scripts/build-cv.mjs       builds with the CV in it and prints /cv to out/cv.pdf: `npm run cv`
 scripts/build-og.mjs       photographs /og/ to out/og.png after a build: `npm run og`
 scripts/build-board.mjs    photographs the whole board to out/board-{light,dark}.jpg: `npm run board`
@@ -321,6 +322,13 @@ GPU layer in Safari, and two board-sized SVGs crashed iPhones on 6 Oct 2026. Boa
   recapture it in the product (replace the file, deploy) and it changes here, on the product's
   landing page and on mgkcodes.com. `public/work/` copies are only the fallback for an id a feed
   doesn't list or an image that didn't load at build. Liftio 1.4 stays saved (retired).
+  frunt's four dashboard screens are recaptured by `scripts/capture-studio-screens.mjs` in
+  frunt-web, from its public demo restaurant; refresh the saved copies here with them.
+  **MGKFitness's feed has no `screens` list yet** (mgk-fitness PR #1 was never merged), so Run and
+  Lift show the saved copies, drawn 30 Nov 2026 from Run 1.1.0 and Lift 2.0.1. The images in that
+  repo's `web/public/screens/` are from 2 Oct, so merging the PR as it is would bring those back.
+- **The two website pictures are taken by hand.** `site-frunt-long` and `site-mgkfitness` are in no
+  feed, so they go stale whenever those sites change: run `npm run sites`, look at both, commit.
 
 ### Verify before saying it's done
 
@@ -365,8 +373,11 @@ with a hover title and an `aria-label`. The dashed case-study placeholders are h
 ## Facts (keep true; re-check before launch)
 
 - **frunt**: live SaaS. Manager web app; staff app on the App Store (June 2026) and Google Play.
-  The staff Ask screen was recaptured from 1.2.0 on 25 Oct 2026 (frunt-web #112), after the
-  over-citing fix of 28 Sep that the case study describes.
+  The dashboard screens were recaptured on 30 Nov 2026 from the live demo restaurant. The staff
+  screens are the ones in the App Store pictures (Matthew, 30 Nov 2026), from frunt-mobile's
+  `design/store-pictures/public/screens/` (`ask-answer`, `training`). Their app is 1.2.0's, but the
+  Ask answer was recorded on 18 June, before the over-citing fix of 28 Sep that the case study
+  describes: a new answer means new store pictures and frunt landing demo steps too.
   Instagram studio live since 21 Sep 2026. **WhatsApp is live** (Matthew, 6 Oct 2026; the live
   webhook answers, it doesn't 404, so `WHATSAPP_ENABLED` is on in production). The rota and briefs
   are frozen in frunt (ADR 0076, 24 Aug 2026): never sell them on the board. Admin console and outreach + analytics are internal: no admin screenshots until they
