@@ -9,6 +9,7 @@
 // To update: read frunt-web's ADRs after `lastAdrRead` and its commits after
 // `checked`; `npm run frunt` prints how many records are new.
 import stats from '@/data/frunt-stats.json'
+import { FRUNT_SCREENS } from '@/workbench/screens'
 import { fmtLong } from './format'
 import type { CaseStudy } from './types'
 
@@ -27,8 +28,7 @@ export const FRUNT: CaseStudy = {
   lastAdrRead: '0087',
   source: "frunt's code",
   shot: {
-    img: 'frunt-ask', w: 1280, h: 720,
-    alt: "frunt answering a question about peanut allergen controls, citing three of the venue's documents",
+    ...FRUNT_SCREENS.ask,
     caption: 'Every answer names the documents it came from.',
   },
   figures: [

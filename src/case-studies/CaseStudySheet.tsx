@@ -3,7 +3,6 @@
 // Live status comes from the store data, figures from each product's counting
 // script (in the study's data); nothing here is typed by hand that could go stale.
 import { AppRow } from '@/workbench/apps'
-import { IMG } from '@/workbench/parts'
 import { fmtLong as fmt, fmtShort } from './format'
 import type { CaseStudy, Row } from './types'
 import './case-study.css'
@@ -56,7 +55,7 @@ export default function CaseStudySheet({ study }: { study: CaseStudy }) {
       </aside>
 
       <figure className="cs-shot">
-        <img src={IMG(study.shot.img)} width={study.shot.w} height={study.shot.h} alt={study.shot.alt} />
+        <img src={study.shot.src} width={study.shot.w} height={study.shot.h} alt={study.shot.alt} />
         <figcaption>{study.shot.caption}</figcaption>
       </figure>
 

@@ -30,7 +30,8 @@ export interface CaseStudy {
   /** What the words were checked against, for the footer: "frunt's code". */
   source: string
   tldr: Row[]
-  shot: { img: string; w: number; h: number; alt: string; caption: string }
+  /** `src` is a full image URL: a product's own screen (workbench/screens.ts) or IMG() of a saved one. */
+  shot: { src: string; w: number; h: number; alt: string; caption: string }
   made: { line1: string; line2: string; surfaces: string; role: string; started: string; live: string; body: string }
   why: { line1: string; line2: string; paras: string[] }
   aims: Row[]

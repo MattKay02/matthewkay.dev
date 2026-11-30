@@ -22,18 +22,18 @@ export function screen(product: ProductKey, id: string, saved: Saved): ScreenSrc
 
 /** frunt's screens on the board, by its ids (frunt-web src/lib/studio-screens.ts). */
 export const FRUNT_SCREENS = {
-  home: screen('frunt', 'home', { img: 'frunt-home', w: 1100, h: 619, alt: 'frunt manager dashboard, home' }),
-  ask: screen('frunt', 'ask', { img: 'frunt-ask', w: 1280, h: 720, alt: 'Ask frunt: an answer about peanut allergen controls, citing three source documents' }),
-  documents: screen('frunt', 'documents', { img: 'frunt-docs', w: 1100, h: 619, alt: 'frunt documents library' }),
-  training: screen('frunt', 'training', { img: 'frunt-training', w: 1100, h: 619, alt: 'frunt training courses' }),
+  home: screen('frunt', 'home', { img: 'frunt-home', w: 1600, h: 1000, alt: "frunt's manager home: ask anything in the restaurant's documents, with the questions people there have asked" }),
+  ask: screen('frunt', 'ask', { img: 'frunt-ask', w: 1600, h: 1000, alt: "frunt answering what to do when a guest has a food allergy, citing the section of the restaurant's allergen matrix it came from" }),
+  documents: screen('frunt', 'documents', { img: 'frunt-docs', w: 1600, h: 1000, alt: 'frunt documents library: all ten documents the restaurant should hold are in place' }),
+  training: screen('frunt', 'training', { img: 'frunt-training', w: 1600, h: 1000, alt: "frunt training: who's passed each course, and who's expired or hasn't started" }),
   staffAsk: screen('frunt', 'staff-ask', { img: 'frunt-m-ask', w: 560, h: 1214, alt: 'frunt staff app, answering a question with the documents it came from' }),
   staffTraining: screen('frunt', 'staff-training', { img: 'frunt-m-training', w: 560, h: 1214, alt: 'frunt staff app, training: courses passed and the course up next' }),
 }
 
 /** MGKFitness's screens on the board, by its ids (mgk-fitness web/app/studio.json/screens.ts). Liftio 1.4 is retired and stays saved. */
 export const MGK_SCREENS = {
-  liftLog: screen('mgkfitness', 'lift-log', { img: 'lift-log', w: 560, h: 1212, alt: 'Lift 2.0 logging a workout' }),
-  liftPlan: screen('mgkfitness', 'lift-plan', { img: 'lift-plan', w: 560, h: 1212, alt: 'Lift 2.0 plan' }),
+  liftLog: screen('mgkfitness', 'lift-log', { img: 'lift-log', w: 560, h: 1214, alt: 'Lift logging a workout' }),
+  liftPlan: screen('mgkfitness', 'lift-plan', { img: 'lift-plan', w: 560, h: 1214, alt: 'Lift training plan' }),
   runRecord: screen('mgkfitness', 'run-record', { img: 'run-record', w: 560, h: 1214, alt: 'Run recording a run' }),
   runPlan: screen('mgkfitness', 'run-plan', { img: 'run-plan', w: 560, h: 1214, alt: 'Run training plan' }),
 }

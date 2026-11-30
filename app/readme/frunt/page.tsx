@@ -34,8 +34,8 @@ export default function FruntReadme() {
           </div>
         </div>
         <MacBook c="frunt" id="rk-frunt" label="Manager web app" x={520} y={200} w={600} slides={[
-          { ...slide(FRUNT_SCREENS.ask), bg: '#faf7ef', title: 'Ask frunt',
-            overlay: FRUNT_SCREENS.ask.fromFeed ? undefined : <><div className="redline" style={{ left: '37.2%', top: '46.45%', width: '33.5%', height: '6.5%' }} /><div className="tag" style={{ left: '37.2%', top: '54.5%' }}>↑ Every answer cites its source</div></> },
+          { ...slide(FRUNT_SCREENS.ask), bg: '#ece5d7', title: 'Answers',
+            overlay: FRUNT_SCREENS.ask.fromFeed ? undefined : <><div className="redline" style={{ left: '28.5%', top: '58.7%', width: '22.2%', height: '7.7%' }} /><div className="tag" style={{ left: '28.5%', top: '68%' }}>↑ Every answer cites its source</div></> },
         ]} />
         <IPhone c="frunt" x={1150} y={305} w={142} {...phone(FRUNT_SCREENS.staffAsk)} caption="Staff app · Ask" />
       </section>
@@ -50,9 +50,9 @@ export default function FruntReadme() {
 
       {/* Screens from the manager app, captioned with each screen's own heading. */}
       <section className="rk" data-shot="screens" style={{ height: 450 }}>
-        <Shot c="frunt" {...phone(FRUNT_SCREENS.home)} nm="Home" ln="Get the team prepared before service" x={x(0)} y={M} w={COL} />
-        <Shot c="frunt" {...phone(FRUNT_SCREENS.documents)} nm="Documents" ln="Your restaurant's brain" x={x(1)} y={M} w={COL} />
-        <Shot c="frunt" {...phone(FRUNT_SCREENS.training)} nm="Training" ln="Keep the team prepared" x={x(2)} y={M} w={COL} />
+        <Shot c="frunt" {...phone(FRUNT_SCREENS.home)} nm="Home" ln="What do you need?" x={x(0)} y={M} w={COL} />
+        <Shot c="frunt" {...phone(FRUNT_SCREENS.documents)} nm="Documents" ln="Library" x={x(1)} y={M} w={COL} />
+        <Shot c="frunt" {...phone(FRUNT_SCREENS.training)} nm="Training" ln="Who's trained" x={x(2)} y={M} w={COL} />
       </section>
     </main>
   )

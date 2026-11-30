@@ -148,15 +148,15 @@ function Frunt() {
           'Staff ask in plain words; every answer names the document it came from.',
         ]}
         facts="For independent restaurants · built and run solo · live since June 2026" />
-      <Browser c="frunt" x={1790} y={FRUNT_SITE_Y} w={450} url="https://frunthospitality.com/" img="site-frunt-long" iw={640} ih={3185}
+      <Browser c="frunt" x={1790} y={FRUNT_SITE_Y} w={450} url="https://frunthospitality.com/" img="site-frunt-long" iw={720} ih={3700}
         alt="frunthospitality.com, the frunt website" caption="Website · hover to scroll" long focus={FRUNT_SITE_FOCUS} />
       <MacBook c="frunt" id="frunt-a" label="Manager web app" x={2250} y={430} w={1400} slides={[
-        { ...slide(FRUNT_SCREENS.home), bg: '#f6f5f2', title: 'Home' },
-        { ...slide(FRUNT_SCREENS.ask), bg: '#faf7ef', title: 'Ask frunt',
+        { ...slide(FRUNT_SCREENS.home), bg: '#ece5d7', title: 'Home' },
+        { ...slide(FRUNT_SCREENS.ask), bg: '#ece5d7', title: 'Answers',
           // The redline is measured on the saved screenshot, so a new capture drops it.
-          overlay: FRUNT_SCREENS.ask.fromFeed ? undefined : <><div className="redline" style={{ left: '37.2%', top: '46.45%', width: '33.5%', height: '6.5%' }} /><div className="tag" style={{ left: '37.2%', top: '54.5%' }}>↑ Every answer cites its source</div></> },
-        { ...slide(FRUNT_SCREENS.documents), bg: '#fbfcfb', title: 'Documents' },
-        { ...slide(FRUNT_SCREENS.training), bg: '#fefefb', title: 'Training' },
+          overlay: FRUNT_SCREENS.ask.fromFeed ? undefined : <><div className="redline" style={{ left: '28.5%', top: '58.7%', width: '22.2%', height: '7.7%' }} /><div className="tag" style={{ left: '28.5%', top: '68%' }}>↑ Every answer cites its source</div></> },
+        { ...slide(FRUNT_SCREENS.documents), bg: '#ece5d7', title: 'Documents' },
+        { ...slide(FRUNT_SCREENS.training), bg: '#ece5d7', title: 'Training' },
       ]} />
       <Callout c="frunt" n="01" title="Ask" x={3720} y={400} w={332} h={240}>
         Staff ask in plain words, in the app or on WhatsApp. Every answer lists the documents it came from, so a manager can check it.
@@ -198,7 +198,7 @@ function MgkFitness() {
       <img loading="lazy" decoding="async" className="brand-mark" data-c="mgk" src={IMG('mgkfitness-icon')} width={256} height={256} alt="MGKFitness" style={{ left: 2250, top: 2105, width: 110, height: 110 }} />
       <AppRow app="lift" web={false} c="mgk" className="release" style={{ left: 2820, top: 3200 }} />
       <AppRow app="run" web={false} c="mgk" className="release" style={{ left: 3600, top: 3215 }} />
-      <Browser c="mgk" x={3880} y={2105} w={620} url="https://mgkfitness.mgkcodes.com/" img="site-mgkfitness" iw={1000} ih={625}
+      <Browser c="mgk" x={3880} y={2105} w={620} url="https://mgkfitness.mgkcodes.com/" img="site-mgkfitness" iw={1280} ih={800}
         alt="mgkfitness.mgkcodes.com, the MGKFitness website" caption="Website" focus="3860,2080,660,470" />
       <Parts c="mgk" prefix="mt" parts={MGK_PARTS} x0={1790} y0={3560} />
     </>

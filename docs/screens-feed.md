@@ -52,6 +52,16 @@ deploy the product. Done: this site loads the image from the product's site, so
 it changes as soon as the product deploys. A **new** screen is a new entry in
 the product's list; it reaches this site with its next build (daily).
 
+frunt's `home`, `ask`, `documents` and `training` are one command in frunt-web,
+`node scripts/capture-studio-screens.mjs`, which photographs the live demo
+restaurant. `staff-ask` and `staff-training` are the screens in the App Store
+pictures (frunt-mobile, `design/store-pictures/public/screens/`). After a
+recapture, copy the new files over the saved ones in `public/work/` too, and
+match their sizes in `src/workbench/screens.ts`.
+
+**MGKFitness doesn't publish its list yet:** mgk-fitness PR #1 is still open, so
+this site shows the saved copies of its four screens.
+
 ## This site's side
 
 - `scripts/fetch-screens.mjs` (`npm run screens`, on every Vercel build) reads
