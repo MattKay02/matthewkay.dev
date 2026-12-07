@@ -22,7 +22,7 @@ product "part" to zoom to it, drag to look around (springs back), use ← → ke
 
 Order: Hero → the whole board → **frunt** (problem, sourced answers, the whole system) →
 **MGKFitness** (Liftio, the rebuild, the suite, the whole system) → Other work → **How I work** (the
-pipeline, then three problems) → About → Contact. frunt is the main project and leads.
+pipeline, then three problems) → About (why I build, then MGKCodes) → Contact. frunt is the main project and leads.
 
 ## Design rules
 
@@ -161,6 +161,7 @@ scripts/build-cv.mjs       builds with the CV in it and prints /cv to out/cv.pdf
 scripts/build-og.mjs       photographs /og/ to out/og.png after a build: `npm run og`
 scripts/build-board.mjs    photographs the whole board to out/board-{light,dark}.jpg: `npm run board`
 scripts/build-readme.mjs   photographs the README visuals (light + dark, 2x): `npm run readme`
+scripts/capture-mgkcodes.mjs  photographs mgkcodes.com for About (by hand, when that site changes)
 scripts/headless.mjs       shared by both: serves out/ and launches headless Chrome
 scripts/vercel-*.sh        Vercel's install and build steps (see vercel.json)
 workers/cv-request/        hello@matthewkay.dev's email worker: forwards all mail, attaches the CV to CV requests
@@ -391,6 +392,13 @@ with a hover title and an `aria-label`. The dashed case-study placeholders are h
   week. Run and Lift each have their own subscription. Liftio 1.4 had 266 exercises. The repo has
   been public since 7 Oct 2026. mgkfitness.mgkcodes.com has no tracking, and its waiting list
   came down on 7 Oct.
+- **MGKCodes**: Matthew had the idea in 2023, and it became real in 2026 (Matthew, 30 Nov 2026).
+  MGKCodes Ltd, no. 17035502, was registered in England and Wales on 16 February 2026
+  (Companies House). Liftio, Matthew's first App Store app, came out on 5 March 2026 (Apple). Liftio's
+  first commit was in June 2025, so the company came before the launches, **never** "before the
+  software". Checked 30 Nov 2026: Apple names MGKCodes Ltd as the seller of all three apps, Google
+  Play names MGKCodes as the developer, and frunt's terms and every product's privacy policy name
+  MGKCodes Ltd. Only public facts like these go on the site.
 - **Other work**: Ledger, MSA (client), Red Cross (client), YouTube clone and Netflix clone
   (practice), FootyScores.
 
@@ -416,7 +424,9 @@ with a hover title and an `aria-label`. The dashed case-study placeholders are h
 - **How I work** is a first idea. **About** was rewritten on 19 Nov 2026 as the tour's close, from
   Matthew's answers: building is his passion (this site included), each chapter as the problem that
   started it, MGKCodes as one person doing every layer, no hobby photos, nothing about job-hunting
-  (Contact asks). The copy is drafted, not yet approved word for word.
+  (Contact asks). On 30 Nov 2026 MGKCodes got its own stop there, at his request: the logo, the
+  story of setting up the business, its site in the same browser window as the products' sites, and
+  what's set up (`STUDIO` in `Board.tsx`). The copy is drafted, not yet approved word for word.
 - **CV numbers**: deliberately none for now (Matthew, 5 Oct: "nothing yet worth putting on").
   Don't push for metrics; suggest them only when a real milestone lands (e.g. Run's first month
   in the stores, several restaurants on frunt), as totals only.

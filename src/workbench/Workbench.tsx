@@ -215,6 +215,9 @@ function GuideBody({ stop, onCase, onExplore, onGo, onTile }: {
           <a href={`${LINKS.skills}#install`} target="_blank" rel="noopener">One at a time, or as Claude Code plugins ↗</a>
         </div>
       )}
+      {stop.extra === 'studio' && (
+        <div className="ctas"><a className="btn solid" href={LINKS.mgkcodes} target="_blank" rel="noopener">Visit mgkcodes.com</a></div>
+      )}
       {stop.extra === 'contact' && (
         <>
           <div className="mail"><code>{LINKS.email}</code><button type="button" className="btn ghost" onClick={() => copy(LINKS.email)}>{copied || 'Copy'}</button></div>

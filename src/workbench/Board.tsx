@@ -221,23 +221,29 @@ function OtherWork() {
   )
 }
 
-/** The close of the tour: each chapter told as the problem that started it, under the studio it ships from. */
+/** The close of the tour: each chapter told as the problem that started it. */
 const THREADS = [
   { ch: '01 · frunt', problem: "Restaurants write their rules down. Staff don't read them.", answer: 'I saw it working the floor, so I built frunt.' },
   { ch: '02 · MGKFitness', problem: 'My running apps cost about £25 a month, and felt like games.', answer: 'So I built Run, and rebuilt my gym app as Lift.' },
   { ch: '04 · How I work', problem: 'AI writes code fast, and it can be confidently wrong.', answer: 'So I built checks for it. Each one is a skill, tested and public.' },
 ]
 
+/** The business behind the software. Each part can be checked in public: Companies House, the store
+ * listings and the products' own legal pages. Facts that don't go stale only: no store statuses here. */
+const STUDIO = [
+  { k: 'Company', b: 'MGKCodes Ltd', p: 'Registered in England and Wales, no. 17035502.' },
+  { k: 'Stores', b: 'Its own listings', p: 'The seller on the App Store and the developer on Google Play.' },
+  { k: 'Billing', b: 'Its own payments', p: 'Stripe for frunt, the app stores for Run and Lift.' },
+  { k: 'Legal', b: 'Its own policies', p: "Named in every product's privacy policy, and in frunt's terms." },
+]
+/** Where the studio's row starts, under the sign-off; its site is seven columns wide, the story five. */
+const STUDIO_Y = 3890
+
 function About() {
   return (
     <>
       <Title c="about" x={120} y={2915} size={170}>About</Title>
       <Title c="about" x={600} y={3010} size={260} outline>Me</Title>
-      {/* The studio in the photo's column, as in the hero and Contact, in ink so it reads in both themes. */}
-      <a className="studio" data-c="about" href={LINKS.mgkcodes} target="_blank" rel="noopener" aria-label="MGKCodes, my software studio" style={{ left: 1273, top: 2935, width: 357 }}>
-        <MGKIcon />
-        <span className="spec">MGKCodes · my studio<br />One person, every layer</span>
-      </a>
       {THREADS.map((t, k) => (
         <div key={t.ch} className="thread" data-c="about" style={{ left: 130 + k * 508, top: 3280, width: 484 }}>
           <span className="k">{t.ch}</span>
@@ -249,6 +255,25 @@ function About() {
       <p className="signoff" data-c="about" style={{ left: 130, top: 3640, width: 1500 }}>
         I love building things. <span>I enjoyed making every part of this site too.</span>
       </p>
+      {/* The studio it all ships from: its logo (in ink, so it reads in both themes) and story, its live
+          site, then what's set up, on the same columns as the hero. */}
+      <a className="studio" data-c="about" href={LINKS.mgkcodes} target="_blank" rel="noopener" aria-label="MGKCodes, my software studio" style={{ left: 130, top: STUDIO_Y, width: 285 }}>
+        {/* Cropped to the artwork (the mark has empty space on its left), so the M sits on the column. */}
+        <MGKIcon viewBox="75.544 0 315.5 247.2" />
+      </a>
+      <div className="thread studio-story" data-c="about" style={{ left: 130, top: STUDIO_Y + 260, width: 611, height: 321 }}>
+        <b>An idea in 2023.<br />A company in 2026.</b>
+        <p>I registered MGKCodes Ltd on 16 February 2026. Liftio, my first App Store app, came out on 5 March. frunt and MGKFitness followed, each one a product of the company.</p>
+      </div>
+      <Browser c="about" x={765} y={STUDIO_Y} w={865} url="https://mgkcodes.com/" img="site-mgkcodes-long" iw={720} ih={4553}
+        alt="mgkcodes.com, the MGKCodes website" caption="Website · hover to scroll" long focus={`745,${STUDIO_Y - 50},905,651`} />
+      {STUDIO.map((f, k) => (
+        <div key={f.k} className="thread studio-fact" data-c="about" style={{ left: 130 + k * 381, top: STUDIO_Y + 640, width: 357 }}>
+          <span className="k">{f.k}</span>
+          <b>{f.b}</b>
+          <p>{f.p}</p>
+        </div>
+      ))}
     </>
   )
 }
@@ -285,11 +310,11 @@ function HowIWork() {
 function Contact() {
   return (
     <>
-      <Title c="contact" x={120} y={3895} size={200}>Let&apos;s</Title>
-      <Title c="contact" x={470} y={3990} size={320} outline xl>Talk</Title>
-      <div className="contactline" data-c="contact" style={{ left: 130, top: 4300 }}>{LINKS.email}</div>
-      <div className="hero-links" data-c="contact" style={{ left: 130, top: 4380 }}><IconLinks size="lg" /></div>
-      <a className="hcv" data-c="contact" href={CV_REQUEST} style={{ left: 1273, top: 4380 }}>Request CV<FiMail aria-hidden="true" /></a>
+      <Title c="contact" x={120} y={5035} size={200}>Let&apos;s</Title>
+      <Title c="contact" x={470} y={5130} size={320} outline xl>Talk</Title>
+      <div className="contactline" data-c="contact" style={{ left: 130, top: 5440 }}>{LINKS.email}</div>
+      <div className="hero-links" data-c="contact" style={{ left: 130, top: 5520 }}><IconLinks size="lg" /></div>
+      <a className="hcv" data-c="contact" href={CV_REQUEST} style={{ left: 1273, top: 5520 }}>Request CV<FiMail aria-hidden="true" /></a>
     </>
   )
 }
@@ -333,9 +358,9 @@ export default function Board() {
       <Frame c="frunt" x={1740} y={30} w={2920} h={1910} label="01 · frunt · main project" />
       <Frame c="other" x={100} y={1320} w={1560} h={1440} label="03 · Other work" />
       <Frame c="mgk" x={1740} y={2070} w={2920} h={1940} label="02 · MGKFitness" />
-      <Frame c="about" x={100} y={2880} w={1560} h={900} label="05 · About" />
+      <Frame c="about" x={100} y={2880} w={1560} h={1960} label="05 · About" />
       <Frame c="how" x={1740} y={4140} w={2920} h={2080} label="04 · How I work" />
-      <Frame c="contact" x={100} y={3860} w={1560} h={640} label="06 · Contact" />
+      <Frame c="contact" x={100} y={5000} w={1560} h={640} label="06 · Contact" />
       <Hero />
       <Frunt />
       <MgkFitness />
