@@ -250,7 +250,7 @@ body:not(.overview) .dev:not(.on) .scr { opacity: .5; }
 .app-st.live::before { background: var(--strong); }
 .app-links { grid-area: links; display: flex; gap: 4px; }
 .app-links a { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--line); border-radius: var(--r-btn); color: var(--text2); }
-.app-links a:hover { border-color: var(--strong); background: var(--strong); color: var(--bg); }
+@media (hover: hover) { .app-links a:hover { border-color: var(--strong); background: var(--strong); color: var(--bg); } }
 .app-links svg { width: 14px; height: 14px; }
 .apps { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
 /* The same row on the board, at board scale, under each app's phones. */
@@ -356,20 +356,20 @@ body:not(.overview) .dev:not(.on) .scr { opacity: .5; }
 /* Icon links: the panel's small row, and the board's large row on the column grid. */
 .icon-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .icon-link { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--outline); border-radius: var(--r-btn); color: var(--strong); transition: color .2s, background .2s, border-color .2s; }
-.icon-link:hover { color: var(--bg); background: var(--strong); border-color: var(--strong); }
+@media (hover: hover) { .icon-link:hover { color: var(--bg); background: var(--strong); border-color: var(--strong); } }
 .icon-link svg { width: 18px; height: 18px; }
 /* On the board: bare icons, no circle, readable at the hero's zoom. 64 + 63 = one 127px grid column. */
 .icon-links.lg { flex-wrap: nowrap; gap: 63px; }
 .icon-links.lg .icon-link { width: 64px; height: 64px; border: 0; border-radius: 0; background: none; color: var(--strong); }
 .icon-links.lg .icon-link svg { width: 36px; height: 36px; }
-.icon-links.lg .icon-link:hover { background: none; color: var(--muted); }
+@media (hover: hover) { .icon-links.lg .icon-link:hover { background: none; color: var(--muted); } }
 /* The MGKCodes monogram is wide, so it gets more width to match the other icons' weight. */
 .icon-link svg.mgk { width: 28px; }
 .icon-links.lg .icon-link svg.mgk { width: 58px; }
 .hero-links { z-index: 3; }
 .hcv { z-index: 3; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; height: 64px; padding: 0 28px; border: 1.5px solid var(--strong); border-radius: var(--r-btn); background: var(--strong); color: var(--bg); white-space: nowrap; font: 500 calc(19px * var(--ls))/1 var(--label); letter-spacing: var(--label-track); text-transform: var(--label-case); }
 .hcv svg { width: 22px; height: 22px; }
-.hcv:hover { background: transparent; color: var(--strong); }
+@media (hover: hover) { .hcv:hover { background: transparent; color: var(--strong); } }
 
 .mcursor { left: 0; top: 0; z-index: 6; pointer-events: none; animation: wander 20s ease-in-out infinite; }
 .mcursor svg { display: block; width: 40px; height: 40px; overflow: visible; }
@@ -401,7 +401,7 @@ body:not(.overview) .dev:not(.on) .scr { opacity: .5; }
 .bar-right { display: flex; align-items: center; gap: 10px; }
 .proto { padding: 6px 9px; white-space: nowrap; border: 1px dashed var(--outline); border-radius: var(--r-btn); font: 500 calc(10px * var(--ls))/1 var(--label); letter-spacing: var(--label-track); text-transform: var(--label-case); color: var(--muted); }
 .ibtn { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: var(--r-btn); color: var(--text2); }
-.ibtn:hover { color: var(--strong); border-color: var(--strong); }
+@media (hover: hover) { .ibtn:hover { color: var(--strong); border-color: var(--strong); } }
 .ibtn svg { width: 16px; height: 16px; }
 /* Theme switch: a pill whose knob slides to the active side (sun = light, moon = dark).
    The knob's side comes from <html data-theme>, so it's right before React hydrates. */
@@ -417,9 +417,12 @@ body:not(.overview) .dev:not(.on) .scr { opacity: .5; }
 :root[data-theme="dark"] .knob .k-moon { display: block; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; white-space: nowrap; text-decoration: none; border: 1px solid var(--strong); border-radius: var(--r-btn); transition: background .2s, color .2s; font: 500 calc(12px * var(--ls))/1 var(--label); letter-spacing: var(--label-track); text-transform: var(--label-case); }
 .btn.solid { background: var(--strong); color: var(--bg); }
-.btn.solid:hover { background: transparent; color: var(--strong); }
 .btn.ghost { color: var(--strong); }
-.btn.ghost:hover { background: var(--strong); color: var(--bg); }
+/* Mouse only: a tap leaves a phone "hovering", so a tapped button stayed inverted. */
+@media (hover: hover) {
+  .btn.solid:hover { background: transparent; color: var(--strong); }
+  .btn.ghost:hover { background: var(--strong); color: var(--bg); }
+}
 
 .cap {
   position: fixed; z-index: 15; left: 24px; bottom: 24px; width: 440px; max-height: calc(100% - 104px); overflow: auto;
@@ -475,7 +478,26 @@ body:not(.overview) .dev:not(.on) .scr { opacity: .5; }
 .install > span { font: 500 calc(12px * var(--ls))/1.3 var(--label); letter-spacing: var(--label-track); text-transform: var(--label-case); color: var(--muted); }
 .install > a { align-self: flex-start; font: 400 14px/1.3 var(--body); color: var(--text2); text-underline-offset: 3px; }
 .install > a:hover { color: var(--strong); }
-.mail code { font: 500 14px/1.3 var(--mono); color: var(--strong); user-select: all; overflow-wrap: anywhere; }
+.mail code { font: 500 14px/1.3 var(--mono); color: var(--strong); user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; }
+/* Shown when neither copy method worked: the text is selected and this says how to copy it. */
+.mail-hint { flex-basis: 100%; margin: 0; font: 400 14px/1.4 var(--body); color: var(--muted); }
+
+/* The email sheet (MailSheet.tsx): every mailto: link opens it, because mailto: does nothing in
+   in-app browsers. A centred card on wide screens, a bottom sheet on phones. Text 16px and up. */
+.ms { width: min(460px, calc(100% - 32px)); max-width: none; max-height: calc(100% - 32px); margin: auto; padding: 0; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--surface); color: var(--text); box-shadow: var(--shadow-panel); }
+.ms::backdrop { background: rgba(0, 0, 0, .4); }
+.ms-in { display: flex; flex-direction: column; gap: 14px; padding: 18px 24px 26px; }
+.ms-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ms h2 { margin: 0; font: var(--ttl-weight) 30px/1.1 var(--display); letter-spacing: -.025em; color: var(--strong); text-wrap: balance; }
+.ms p { margin: 0; font: 400 16px/1.5 var(--body); color: var(--text2); }
+.ms .mail { justify-content: space-between; margin-top: 4px; padding: 10px 10px 10px 16px; border: 1px solid var(--line); border-radius: var(--r-art); background: var(--colfill); }
+.ms .mail code { font-size: 16px; }
+.ms .mail .mail-hint { padding-bottom: 4px; }
+.ms .btn { padding: 13px 18px; font-size: calc(13px * var(--ls)); }
+@media (max-width: 600px) {
+  .ms { width: 100%; max-height: calc(100% - 48px); margin: auto 0 0; border-width: 1px 0 0; border-radius: var(--r-panel) var(--r-panel) 0 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .ms .ctas .btn { flex: 1; justify-content: center; }
+}
 .cap-nav { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; padding: 0 28px; }
 .nav-prev { display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 20px; border: 1px solid var(--line); border-radius: var(--r-btn); font: 500 calc(12px * var(--ls))/1 var(--label); letter-spacing: var(--label-track); text-transform: var(--label-case); color: var(--text2); }
 /* Hover only where there's a mouse: a tap leaves a phone "hovering", and Next stayed inverted after every tap. */
