@@ -6,6 +6,7 @@ import { FRUNT_PARTS, MGK_PARTS, type Part } from './products'
 import { CV_REQUEST, LINKS, SKILLS_INSTALL, stops } from './stops'
 import { CASE_BOARDS } from '@/case-studies/boards'
 import { SKILLS, featured, skillText } from './skills-data'
+import { PATH_LINES } from '@/data/path'
 
 const APPS: AppKey[] = ['frunt', 'run', 'lift']
 
@@ -39,6 +40,7 @@ export default function TourText() {
           {s.layers && s.c === 'frunt' && <PartList parts={FRUNT_PARTS} />}
           {s.layers && s.c === 'mgk' && <PartList parts={MGK_PARTS} />}
           {s.extra === 'studio' && <p><a href={LINKS.mgkcodes}>Visit mgkcodes.com</a></p>}
+          {s.extra === 'path' && <ul>{PATH_LINES.map((l) => <li key={l.text}>{l.href ? <a href={l.href}>{l.text}</a> : l.text}</li>)}</ul>}
           {s.extra === 'skills' && (
             <>
               <p>Install my skills: <code>{SKILLS_INSTALL}</code> (<a href={LINKS.skills}>MattKay02/skills</a>)</p>

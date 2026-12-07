@@ -72,6 +72,7 @@ export default function CvSheet({ updated }: { updated: string }) {
           <div key={e.name} className="cv-entry">
             <div className="cv-line"><h3>{e.name}</h3><span className="cv-dates">{e.dates}</span></div>
             {e.line && <p>{e.line}</p>}
+            {e.links && <p className="cv-links">{e.links.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</p>}
           </div>
         ))}
       </section>

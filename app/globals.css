@@ -238,6 +238,40 @@ body:not(.overview) .dev:not(.on) .scr { opacity: .5; }
 .thread.studio-fact b { font-size: 36px; }
 .signoff { z-index: 2; margin: 0; padding-top: 26px; border-top: 1px solid var(--outline); font: var(--ttl-weight) 44px/1.14 var(--display); letter-spacing: -.015em; color: var(--strong); }
 .signoff span { color: var(--ttl2); }
+/* About: my path, year by year. Lanes on a year grid: bars for time spent, a ring for a start that
+   student finance stopped, a dashed bar for the place he's registered for. Sized for a stop framing
+   1,560 board px (labels 19px, text 22px and up). */
+.pth { z-index: 2; }
+.pth-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-top: 26px; border-top: 1px solid var(--outline); font: 500 calc(19px * var(--ls))/1 var(--label); letter-spacing: var(--label-track); text-transform: var(--label-case); color: var(--muted); }
+.pth-head b { font: var(--ttl-weight) 44px/1.14 var(--display); letter-spacing: -.015em; text-transform: none; color: var(--strong); }
+.pth-key { display: flex; gap: 32px; }
+.pth-key > span { display: inline-flex; align-items: center; gap: 12px; }
+.pth-key .pth-ring, .pth-key .pth-plan { position: relative; display: inline-block; top: auto; }
+.pth-key .pth-ring { translate: none; }
+.pth-key .pth-plan { width: 44px; border-right: 2px dashed var(--strong); border-radius: 6px; }
+.pth-key .pth-plan::after { display: none; }
+.pth-chart { position: relative; margin-top: 40px; }
+.pth-year { position: absolute; top: 0; translate: -50% 0; font: 500 21px/1 var(--mono); color: var(--muted); }
+.pth-grid { position: absolute; width: 1px; background: var(--line); }
+.pth-lane { position: absolute; left: 0; right: 0; padding-top: 66px; border-top: 1px solid var(--line); font: 500 calc(19px * var(--ls))/1 var(--label); letter-spacing: var(--label-track); text-transform: var(--label-case); color: var(--muted); }
+.pth-lane:last-of-type { border-bottom: 1px solid var(--line); }
+.pth-bar { position: absolute; height: 12px; border-radius: 6px; background: var(--strong); }
+.pth-bar.open { border-radius: 6px 0 0 6px; }
+.pth-plan { position: absolute; height: 12px; border: 2px dashed var(--strong); border-right: 0; border-radius: 6px 0 0 6px; }
+.pth-plan::after { content: ""; position: absolute; left: 100%; top: 50%; translate: 0 -50%; border: 11px solid transparent; border-left: 14px solid var(--strong); border-right: 0; }
+.pth-ring { position: absolute; width: 20px; height: 20px; translate: -50% 0; border: 3px solid var(--strong); border-radius: 50%; background: var(--bg); }
+.pth-dot { position: absolute; width: 16px; height: 16px; translate: -50% 0; border-radius: 50%; background: var(--strong); }
+.pth-lbl { position: absolute; margin-top: 20px; font: 400 28px/1 var(--body); color: var(--text); white-space: nowrap; }
+.pth-lbl.mid { translate: -50% 0; }
+.pth-lbl.end { translate: -100% 0; }
+.pth-ev { position: absolute; border-left: 2px dashed var(--wire-muted); }
+.pth-ev.now { border-left: 2px solid var(--strong); }
+.pth-ev span { position: absolute; top: calc(100% + 14px); left: 0; translate: -50% 0; font: 500 calc(17px * var(--ls))/1 var(--label); letter-spacing: var(--label-track); text-transform: var(--label-case); color: var(--muted); white-space: nowrap; }
+.pth-ev.now span { color: var(--strong); }
+.pth-card { color: inherit; text-decoration: none; }
+a.pth-card p { color: var(--muted); }
+.pth-go { display: block; color: var(--strong); }
+@media (hover: hover) { a.pth-card:hover .pth-go { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; } }
 .contactline { white-space: nowrap; font: 500 32px/1.4 var(--mono); color: var(--text2); }
 
 /* Apps and where they're live (statuses from the stores, see src/workbench/apps.tsx). */
@@ -465,9 +499,12 @@ body:not(.overview) .dev:not(.on) .scr { opacity: .5; }
 .layers { display: flex; flex-direction: column; gap: 8px; }
 .layers > span { font: 500 calc(11px * var(--ls))/1.3 var(--label); letter-spacing: var(--label-track); text-transform: var(--label-case); color: var(--muted); }
 .layers > div { display: flex; flex-wrap: wrap; gap: 6px; }
-.layers button { padding: 8px 11px; border: 1px solid var(--line); border-radius: var(--r-btn); font: 500 calc(12px * var(--ls))/1 var(--label); letter-spacing: var(--label-track); text-transform: var(--label-case); color: var(--text2); }
+.layers button, .layers a { padding: 8px 11px; border: 1px solid var(--line); border-radius: var(--r-btn); font: 500 calc(12px * var(--ls))/1 var(--label); letter-spacing: var(--label-track); text-transform: var(--label-case); color: var(--text2); }
 .layers button:hover { border-color: var(--strong); color: var(--strong); }
 .layers button.is-on { background: var(--strong); border-color: var(--strong); color: var(--bg); }
+/* About: my path: the certificates, each a link to its PDF on GitHub. */
+.layers a { text-decoration: none; white-space: nowrap; }
+@media (hover: hover) { .layers a:hover { border-color: var(--strong); color: var(--strong); } }
 /* The three decisions on the frunt case-study stop: numbered, hairline-ruled. */
 .calls { margin: 0; padding: 0; list-style: none; counter-reset: call; }
 .calls li { position: relative; padding: 10px 0 10px 34px; border-top: 1px solid var(--line); font: 400 15px/1.5 var(--body); color: var(--text); counter-increment: call; }
@@ -543,7 +580,7 @@ body:not(.overview) .dev:not(.on) .scr { opacity: .5; }
 .cap .hint { margin: 0; padding: 14px 28px 20px; font: 500 calc(11px * var(--ls))/1.4 var(--label); letter-spacing: var(--label-track); text-transform: var(--label-case); color: var(--muted); }
 
 .mini { position: fixed; z-index: 15; right: 20px; bottom: 20px; width: 150px; padding: 10px; background: var(--panel-bg); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: var(--shadow-panel); }
-.mini-map { position: relative; width: 130px; height: 134px; cursor: pointer; }
+.mini-map { position: relative; width: 130px; height: 187px; cursor: pointer; } /* the controller sets the real height */
 .mini-map i { position: absolute; border: 1px solid var(--outline); border-radius: calc(var(--r-art) * .3); }
 .mini-map i.on { border-color: var(--text2); background: color-mix(in srgb, var(--strong) 12%, transparent); }
 .mini-map b { position: absolute; border: 1px solid var(--strong); border-radius: calc(var(--r-art) * .3); pointer-events: none; }
@@ -609,7 +646,7 @@ html.stepped .cap { overscroll-behavior: contain; }
   .cap { max-height: calc(100% - 200px); }
   .layers > div { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: none; }
   .layers > div::-webkit-scrollbar { display: none; }
-  .layers button { flex: none; }
+  .layers button, .layers a { flex: none; }
   .install, .cap.hero .icon-links { display: none; }
   .cap-nav { position: sticky; bottom: 0; padding-top: 8px; background: var(--panel-bg); }
   /* A case study's three decisions, tighter, so "Read the case study" clears Back and Next. */

@@ -333,6 +333,8 @@ export function mountWorkbench(els: WorkbenchEls, stops: Stop[], onStop: (i: num
   })
 
   // ---------- minimap ----------
+  // As tall as the board's shape needs at its width, so a taller board never spills out of the box.
+  mini.style.height = `${MINI_H}px`
   const miniCells = Array.from(world.querySelectorAll<HTMLElement>('.frame')).map((f) => {
     const x = parseFloat(f.style.left), y = parseFloat(f.style.top), w = parseFloat(f.style.width), h = parseFloat(f.style.height)
     const el = document.createElement('i')

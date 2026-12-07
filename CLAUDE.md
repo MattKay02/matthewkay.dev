@@ -22,7 +22,7 @@ product "part" to zoom to it, drag to look around (springs back), use ← → ke
 
 Order: Hero → the whole board → **frunt** (problem, sourced answers, the whole system) →
 **MGKFitness** (Liftio, the rebuild, the suite, the whole system) → Other work → **How I work** (the
-pipeline, then three problems) → About (why I build, then MGKCodes) → Contact. frunt is the main project and leads.
+pipeline, then three problems) → About (why I build, then MGKCodes, then my path) → Contact. frunt is the main project and leads.
 
 ## Design rules
 
@@ -91,9 +91,9 @@ pipeline, then three problems) → About (why I build, then MGKCodes) → Contac
 - **The phone guide card never needs scrolling** at iPhone 13 Pro size with Safari's bar showing
   (390 x 664): chip lists are one sideways-swipe row, the skills install line and the Intro's link
   icons are hidden on phones, and Back/Next stay pinned to the card's bottom. Re-check all stops at
-  that size when adding copy to a stop. The iPhone SE (375 x 553) still has four stops that scroll
-  (the Intro, frunt's whole system and both case-study stops, 29 Oct 2026); fixing them means
-  cutting copy, so it's Matthew's call.
+  that size when adding copy to a stop. The iPhone SE (375 x 553) still has five stops that scroll
+  (the Intro, frunt's whole system and both case-study stops, 29 Oct 2026, and About: my path,
+  7 Dec); fixing them means cutting copy, so it's Matthew's call.
 - **Copy**: plain, short, specific, from the reader's side. No em dashes in on-page copy, no
   buzzwords, no AI-sounding filler. **Statuses must be true** (see Facts) and go stale, so check
   them before every launch.
@@ -147,6 +147,8 @@ src/cv/                CvSheet (the A4 CV), CvPage (the page shell), flags.ts (S
 src/seo/describe.ts    JSON-LD and /llms.txt, built from the same data as the page
 src/data/
   cv.ts                Matthew's CV as data: the single source for /cv and the PDF
+  path.ts              his path by date (study, certificates, work, building): About's timeline, its text
+                       versions and the CV's education, so the site and the CV tell the same story
   github.json          contribution calendar (generated)
   skills.json          skills manifest snapshot (generated; the live fetch overrides it)
   skill-tests.json     the skills' eval results snapshot (generated; same)
@@ -211,7 +213,9 @@ pull request. Rules:
 - **Never commit a phone number.** `$env:CV_PHONE="…"; npm run cv:private` (PowerShell) writes
   the copy to send, with it, to `private/` (gitignored).
 - Same copy rules as the site: true statuses, no em dashes, specific results. Links come from
-  `LINKS` in `stops.ts`, so they can't drift from the site.
+  `LINKS` in `stops.ts`, so they can't drift from the site. Education comes from
+  `src/data/path.ts`, as the About timeline does; only the Matric line lives in `cv.ts` (it's the
+  phrase the `grep` above looks for, so it must never move to a file the board imports).
 - Old `/#cv` links land on the Contact stop, next to Request CV. The sheet is
   `src/cv/CvSheet.tsx`, shared by the page and the PDF.
 - **A CV request lands in Matthew's inbox with the CV attached**, by email or by the form.
@@ -297,7 +301,7 @@ study's stop is `extra: 'case'` with a `study` slug into `CASE_BOARDS` (`boards.
 
 **Adding a stop**: add it to `stops.ts` (cluster, `r`, `m`, `nav`, copy). **Adding a project
 part**: add it to `FRUNT_PARTS` / `MGK_PARTS` in `products.ts`. **Moving things**: everything on the
-board is in board pixels; the world is 4760 × 6310 (`WORLD` in `stops.ts`).
+board is in board pixels; the world is 4760 × 6850 (`WORLD` in `stops.ts`).
 Frame labels stay the same size on screen but never grow past ~155 board px (`.flabel` in `globals.css`), so keep at least that much clear
 space above every frame, or a zoomed-out overview lays the label over the frame above.
 **Keep big elements off the board.** Size every drawing to its content (`Wire` in `Board.tsx`),
@@ -412,6 +416,19 @@ with a hover title and an `aria-label`. The dashed case-study placeholders are h
   MGKCodes Ltd. Only public facts like these go on the site.
 - **Other work**: Ledger, MSA (client), Red Cross (client), YouTube clone and Netflix clone
   (practice), FootyScores.
+- **Education** (`src/data/path.ts`; Matthew, 7 Dec 2026): two years of study at the University of
+  Pretoria (BSc Information & Knowledge Systems, 2021 to 2023), **never** "completed two years" (he
+  failed a module). Moved to the UK in 2023. A place at London South Bank University in 2024 he
+  couldn't take up without student finance. Registered with the Open University (BSc (Hons)
+  Computing and IT, with credit transferred from Pretoria) for September 2026, deferred to
+  February 2027 for the same reason. He wants it plain that the delay was never his choice. Three
+  IT Career Switch certificates (Aug 2024, Nov 2024, Jan 2025), each a PDF in the repo of that
+  course's code; renaming one there breaks its link. Anthropic Academy certificates are planned,
+  not earned: never list them until they are. **The Open University line goes stale on its own**:
+  re-check it before February 2027. After `OU.checkBy` (1 Mar 2027) the CV build fails until
+  `path.ts` says what's true, which fails the daily "Private CV" workflow and Vercel previews.
+  The board names his past restaurant job (Coppa Club) but not his current part-time one, which
+  stays on the CV.
 
 ## Open decisions
 
@@ -438,6 +455,9 @@ with a hover title and an `aria-label`. The dashed case-study placeholders are h
   (Contact asks). On 30 Nov 2026 MGKCodes got its own stop there, at his request: the logo, the
   story of setting up the business, its site in the same browser window as the products' sites, and
   what's set up (`STUDIO` in `Board.tsx`). The copy is drafted, not yet approved word for word.
+  On 7 Dec 2026 **About: my path** joined it, from a friend's feedback that an unfinished degree read
+  as unfinished business: a year-by-year chart of study, courses, work and building, the three
+  certificates linked, and the Open University as what's next. Drafted, not yet approved.
 - **CV numbers**: deliberately none for now (Matthew, 5 Oct: "nothing yet worth putting on").
   Don't push for metrics; suggest them only when a real milestone lands (e.g. Run's first month
   in the stores, several restaurants on frunt), as totals only.
