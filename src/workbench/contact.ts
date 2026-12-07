@@ -8,5 +8,6 @@ const dev = process.env.NODE_ENV === 'development'
 
 export const FORM_URL = process.env.NEXT_PUBLIC_FORM_URL || (dev ? 'http://localhost:8787/' : 'https://contact.matthewkay.dev/')
 
-/** The "matthewkay.dev contact" widget. Empty means no form: the sheet shows only the address. */
-export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || (dev ? '1x00000000000000000000AA' : '')
+/** The "matthewkay.dev contact" widget (Matthew's personal Cloudflare account, hostname matthewkay.dev).
+ * Empty means no form: the sheet shows only the address. */
+export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || (dev ? '1x00000000000000000000AA' : '0x4AAAAAAGkgCLTJrw9_aiiU')
