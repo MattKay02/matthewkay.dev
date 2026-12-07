@@ -8,7 +8,7 @@ import { SHOW_FRUNT, SHOW_MGK } from '@/case-studies/flags'
 
 export type Cluster = 'hero' | 'all' | 'frunt' | 'mgk' | 'other' | 'how' | 'about' | 'contact'
 export type Rect = [number, number, number, number]
-export type Extra = 'heroProof' | 'slots' | 'slotsOne' | 'fruntApps' | 'mgkApps' | 'skills' | 'stories' | 'contact' | 'case'
+export type Extra = 'heroProof' | 'slots' | 'slotsOne' | 'fruntApps' | 'mgkApps' | 'skills' | 'stories' | 'studio' | 'contact' | 'case'
 
 export interface Stop {
   c: Cluster
@@ -154,10 +154,19 @@ export const stops: Stop[] = [
     // photos; say plainly that building is his passion, this site included).
     c: 'about', r: [100, 2880, 1560, 900], nav: 'About',
     title: 'Building things is my passion.',
-    body: "Every product here started as a problem I had: frunt from working the floor in restaurants, MGKFitness from fitness apps I didn't enjoy using. I love every part of making them, this site included. They all ship through MGKCodes, my studio, and it's just me: I design, build, release and market each one.",
+    body: "Every product here started as a problem I had: frunt from working the floor in restaurants, MGKFitness from fitness apps I didn't enjoy using. I love every part of making them, this site included.",
   },
   {
-    c: 'contact', r: [100, 3860, 1560, 640], m: [100, 3880, 1560, 600], nav: 'Contact',
+    // The business behind the software (Matthew, 30 Nov 2026: he had the idea in 2023, and it became real
+    // in 2026). The 2026 dates are on public record: Companies House for the company, Apple for Liftio. He was writing Liftio before the company existed (June
+    // 2025), so never say the company came before the software, only before it was released.
+    c: 'about', r: [100, 3820, 1560, 1020], nav: 'About: MGKCodes',
+    extra: 'studio',
+    title: 'I set up a business to make my own software.',
+    body: "I had the idea for MGKCodes, my software studio, in 2023. It became real in 2026, when I set it up as a full business, before my first app reached the App Store. frunt, Run and Lift all ship through it, and it's just me: I design, build, release and market each one.",
+  },
+  {
+    c: 'contact', r: [100, 5000, 1560, 640], m: [100, 5020, 1560, 600], nav: 'Contact',
     extra: 'contact',
     title: "Hiring? Let's talk.",
   },
