@@ -131,6 +131,8 @@ src/workbench/
   screens.ts           product screens by product + id, from the products' feeds (saved copy as fallback)
   icons.tsx            link icons and the MGKCodes monogram
   Explore.tsx          Explore the board: the whole-board picture to pinch and drag (touch screens)
+  MailSheet.tsx        every mailto: link on a page opens it (mailto: does nothing in in-app browsers)
+  copy.tsx             copy with fallbacks (clipboard, the old copy command, then select it) and CopyRow
 app/cv/page.tsx        the CV page (dev, previews and CV_BUILD=1 only; the 404 on the public site)
 app/work/<slug>/page.tsx the case studies as standalone pages: frunt, mgkfitness (404 until published)
 src/case-studies/      types.ts (the CaseStudy shape), frunt.ts + mgkfitness.ts (each case study

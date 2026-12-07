@@ -8,6 +8,7 @@ import { FaGithub, FaInstagram, FaLinkedin, FaTiktok } from 'react-icons/fa'
 import { FaThreads, FaXTwitter } from 'react-icons/fa6'
 import { FiArrowUpRight, FiMail } from 'react-icons/fi'
 import { MGKIcon } from '@/workbench/icons'
+import { MailSheet } from '@/workbench/MailSheet'
 import { LINKS } from '@/workbench/stops'
 import './connect.css'
 
@@ -120,6 +121,8 @@ export default function ConnectPage() {
           <span>London</span>
         </footer>
       </article>
+      {/* This page is always opened from a bio, inside an app's browser, where mailto: does nothing. */}
+      <MailSheet />
     </main>
   )
 }

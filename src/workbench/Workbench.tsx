@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { FiMail, FiMoon, FiSun } from 'react-icons/fi'
 import { ExploreViewer } from './Explore'
+import { CopyRow } from './copy'
+import { MailSheet } from './MailSheet'
 import { CaseStudyViewer } from '@/case-studies/CaseStudyViewer'
 import { CASE_BOARDS } from '@/case-studies/boards'
 import type { CaseStudy } from '@/case-studies/types'
@@ -136,6 +138,7 @@ export default function Workbench({ caseStudies = [] }: { caseStudies?: CaseStud
 
       <ExploreViewer open={exploreOpen} onClose={closeExplore} />
       <CaseStudyViewer study={caseStudies.find((s) => s.slug === caseOpen) ?? null} open={caseOpen !== null} onClose={closeCase} />
+      <MailSheet />
 
       <div className="mini" aria-hidden="true">
         <div className="mini-map" ref={mini} />
@@ -164,10 +167,6 @@ function Slots({ one }: { one?: boolean }) {
 function GuideBody({ stop, onCase, onExplore, onGo, onTile }: {
   stop: Stop; onCase: (slug: string) => void; onExplore: () => void; onGo: (c: Stop['c']) => void; onTile: (id: string) => void
 }) {
-  const [copied, setCopied] = useState('')
-  const copy = (text: string) => {
-    navigator.clipboard?.writeText(text).then(() => setCopied('Copied'), () => setCopied('Select it above'))
-  }
   const { skills } = useSkills()
   // How I work's stories (live from the skills repo), or its skills; the products list their parts.
   const parts = !stop.layers ? undefined
@@ -211,13 +210,13 @@ function GuideBody({ stop, onCase, onExplore, onGo, onTile }: {
       {stop.extra === 'skills' && (
         <div className="install">
           <span>Install them in Claude Code, Cursor or Codex</span>
-          <div className="mail"><code>{SKILLS_INSTALL}</code><button type="button" className="btn ghost" onClick={() => copy(SKILLS_INSTALL)}>{copied || 'Copy'}</button></div>
+          <CopyRow text={SKILLS_INSTALL} />
           <a href={`${LINKS.skills}#install`} target="_blank" rel="noopener">One at a time, or as Claude Code plugins ↗</a>
         </div>
       )}
       {stop.extra === 'contact' && (
         <>
-          <div className="mail"><code>{LINKS.email}</code><button type="button" className="btn ghost" onClick={() => copy(LINKS.email)}>{copied || 'Copy'}</button></div>
+          <CopyRow text={LINKS.email} />
           <IconLinks />
           <div className="ctas">
             <a className="btn solid" href={CV_REQUEST}>Request CV</a>
