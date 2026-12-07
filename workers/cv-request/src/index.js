@@ -4,9 +4,14 @@
 // attached (Workers KV, kept current by .github/workflows/cv.yml), ready to send.
 // Nothing ever goes to the person asking: Matthew answers them himself, so a bot or an
 // AI tool that sends "CV request" never gets the CV or the phone number on it.
+//
+// It also answers contact.matthewkay.dev: the form in the site's email sheet (form.js).
 import { cvNote, isCvRequest } from './cv.js'
+import { handleForm } from './form.js'
 
 export default {
+  fetch: (request, env) => handleForm(request, env),
+
   async email(message, env, ctx) {
     const raw = await new Response(message.raw).arrayBuffer()
     // Never lose mail: forward first, exactly as the plain routing rule did. If this

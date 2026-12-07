@@ -483,8 +483,9 @@ body:not(.overview) .dev:not(.on) .scr { opacity: .5; }
 .mail-hint { flex-basis: 100%; margin: 0; font: 400 14px/1.4 var(--body); color: var(--muted); }
 
 /* The email sheet (MailSheet.tsx): every mailto: link opens it, because mailto: does nothing in
-   in-app browsers. A centred card on wide screens, a bottom sheet on phones. Text 16px and up. */
-.ms { width: min(460px, calc(100% - 32px)); max-width: none; max-height: calc(100% - 32px); margin: auto; padding: 0; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--surface); color: var(--text); box-shadow: var(--shadow-panel); }
+   in-app browsers. A centred card on wide screens, a bottom sheet on phones. Text 16px and up.
+   --kb is how much of the screen a phone's keyboard covers: the sheet sits above it. */
+.ms { inset-block-end: var(--kb, 0px); width: min(460px, calc(100% - 32px)); max-width: none; max-height: calc(100% - 32px - var(--kb, 0px)); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--surface); color: var(--text); box-shadow: var(--shadow-panel); }
 .ms::backdrop { background: rgba(0, 0, 0, .4); }
 .ms-in { display: flex; flex-direction: column; gap: 14px; padding: 18px 24px 26px; }
 .ms-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -494,9 +495,33 @@ body:not(.overview) .dev:not(.on) .scr { opacity: .5; }
 .ms .mail code { font-size: 16px; }
 .ms .mail .mail-hint { padding-bottom: 4px; }
 .ms .btn { padding: 13px 18px; font-size: calc(13px * var(--ls)); }
+.ms h2:focus { outline: none; }
+/* The form: labels above fields, 16px in the fields (smaller and iPhones zoom in on focus). */
+.ms-form { display: flex; flex-direction: column; gap: 12px; }
+.ms-form label { display: flex; flex-direction: column; gap: 6px; }
+.ms-form label > span { font: 500 calc(12px * var(--ls))/1.3 var(--label); letter-spacing: var(--label-track); text-transform: var(--label-case); color: var(--text2); }
+.ms-form label em { margin-left: 6px; font-style: normal; color: var(--muted); }
+.ms-form input, .ms-form textarea { width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: var(--r-art); background: var(--colfill); color: var(--strong); font: 400 16px/1.4 var(--body); }
+.ms-form textarea { display: block; resize: vertical; }
+.ms-form input:focus-visible, .ms-form textarea:focus-visible { outline: none; border-color: var(--strong); box-shadow: 0 0 0 1px var(--strong); }
+/* Turnstile's box: no room (and no gap above it) unless Cloudflare is asking for a click. */
+.ms-check:not(.on) { height: 0; overflow: hidden; margin-top: -12px; }
+.ms .ms-err { display: flex; gap: 8px; align-items: baseline; font-weight: 500; color: var(--strong); }
+.ms .ms-err svg { flex: none; transform: translateY(2px); }
+.ms .ms-small { font-size: 14px; line-height: 1.4; color: var(--muted); }
+.ms-direct { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--line); }
+.ms-or { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font: 500 calc(12px * var(--ls))/1.3 var(--label); letter-spacing: var(--label-track); text-transform: var(--label-case); color: var(--muted); }
+.ms-or a { display: inline-flex; align-items: center; gap: 6px; color: var(--text2); text-underline-offset: 3px; }
+.ms-direct .mail { margin-top: 0; }
+@media (hover: hover) { .ms-or a:hover { color: var(--strong); } }
 @media (max-width: 600px) {
-  .ms { width: 100%; max-height: calc(100% - 48px); margin: auto 0 0; border-width: 1px 0 0; border-radius: var(--r-panel) var(--r-panel) 0 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .ms { width: 100%; max-height: calc(100% - 32px - var(--kb, 0px)); margin: auto 0 0; border-width: 1px 0 0; border-radius: var(--r-panel) var(--r-panel) 0 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
   .ms .ctas .btn { flex: 1; justify-content: center; }
+  .ms-in { gap: 12px; padding: 14px 20px 20px; }
+  .ms h2 { font-size: 26px; }
+  .ms-form { gap: 10px; }
+  .ms-form input, .ms-form textarea { padding-block: 9px; }
+  .ms-check:not(.on) { margin-top: -10px; }
 }
 .cap-nav { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; padding: 0 28px; }
 .nav-prev { display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 20px; border: 1px solid var(--line); border-radius: var(--r-btn); font: 500 calc(12px * var(--ls))/1 var(--label); letter-spacing: var(--label-track); text-transform: var(--label-case); color: var(--text2); }

@@ -131,7 +131,9 @@ src/workbench/
   screens.ts           product screens by product + id, from the products' feeds (saved copy as fallback)
   icons.tsx            link icons and the MGKCodes monogram
   Explore.tsx          Explore the board: the whole-board picture to pinch and drag (touch screens)
-  MailSheet.tsx        every mailto: link on a page opens it (mailto: does nothing in in-app browsers)
+  MailSheet.tsx        every mailto: link on a page opens it (mailto: does nothing in in-app browsers):
+                       a form that sends from the page, then the address with Copy and the mail app
+  contact.ts           where that form sends, and its Turnstile site key (empty = no form, address only)
   copy.tsx             copy with fallbacks (clipboard, the old copy command, then select it) and CopyRow
 app/cv/page.tsx        the CV page (dev, previews and CV_BUILD=1 only; the 404 on the public site)
 app/work/<slug>/page.tsx the case studies as standalone pages: frunt, mgkfitness (404 until published)
@@ -165,7 +167,8 @@ scripts/build-board.mjs    photographs the whole board to out/board-{light,dark}
 scripts/build-readme.mjs   photographs the README visuals (light + dark, 2x): `npm run readme`
 scripts/headless.mjs       shared by both: serves out/ and launches headless Chrome
 scripts/vercel-*.sh        Vercel's install and build steps (see vercel.json)
-workers/cv-request/        hello@matthewkay.dev's email worker: forwards all mail, attaches the CV to CV requests
+workers/cv-request/        hello@matthewkay.dev's email worker: forwards all mail, attaches the CV to CV requests;
+                           also the email sheet's form (contact.matthewkay.dev)
 .github/workflows/cv.yml   prints the private CV into that worker's KV store (cv.ts changes and daily)
 vercel.json                also the bios' short links: /ig /th /x /tt /in go to social.mgkcodes.com/go/matt-*,
                            which counts the click for the desk and lands on /connect (or / for LinkedIn)
@@ -192,7 +195,7 @@ pull request. Rules:
 
 - **Never on the public site** (Matthew, 27 Oct 2026: AI tools looking up frunt were reading the
   CV, including "looking for a junior role" next to frunt). Every CV button says "Request CV" and
-  opens an email (`CV_REQUEST` in `stops.ts`); Matthew replies with the PDF from
+  is a mailto: link (`CV_REQUEST` in `stops.ts`) that opens the email sheet; Matthew replies with the PDF from
   `npm run cv:private`. `/cv` exists only in dev, on Vercel previews (behind Vercel's login) and
   with `CV_BUILD=1` (`SHOW_CV` in `src/cv/flags.ts`); on the public site it's the 404, `noindex`,
   and there's no `/cv.pdf`. The page is a server component so the CV's text never reaches a
@@ -211,18 +214,24 @@ pull request. Rules:
   `LINKS` in `stops.ts`, so they can't drift from the site.
 - Old `/#cv` links land on the Contact stop, next to Request CV. The sheet is
   `src/cv/CvSheet.tsx`, shared by the page and the PDF.
-- **A CV request lands in Matthew's inbox with the CV attached.** Request CV emails
-  hello@matthewkay.dev (subject "CV request"). `workers/cv-request`, the email worker on that
-  address, forwards every email as a plain rule would, and for a CV request also sends Matthew
-  a note (who asked, what they wrote) with the latest private CV attached. He answers them
-  himself: nothing is ever sent to the person asking, so bots and AI tools never get the CV.
+- **A CV request lands in Matthew's inbox with the CV attached**, by email or by the form.
+  Request CV opens the email sheet (`MailSheet.tsx`). Its form posts to `workers/cv-request` on
+  contact.matthewkay.dev (`src/form.js` there: Turnstile checked at the worker, 3 a minute per
+  address), which emails Matthew the message with Reply-To set to the visitor, and the CV attached
+  for a CV request. Below the form, the address with Copy: emailing hello@matthewkay.dev with CV
+  in the subject reaches the same worker, which forwards every email as a plain rule would, and
+  for a CV request also sends Matthew a note (who asked, what they wrote) with the CV attached.
+  He answers them himself: nothing is ever sent to the person asking, so bots and AI tools never
+  get the CV. The form shows only once `TURNSTILE_SITE_KEY` in `contact.ts` is set; the worker's
+  `TURNSTILE_SECRET` is a worker secret.
   `.github/workflows/cv.yml` keeps that CV current (on a `cv.ts` change and daily, as the
   "Live on" lines follow the stores): it prints `npm run cv:private` with the `CV_PHONE`
   secret into the worker's private Workers KV store, never as a workflow artifact (the repo is
   public). The worker's `FORWARD_TO` (his inbox) is a worker secret, never in this repo. It
   runs on Matthew's personal Cloudflare account (`account_id` in its `wrangler.toml`), where
   the matthewkay.dev zone lives.
-  `npm test` in `workers/cv-request` covers the rules; `wrangler dev` runs it locally.
+  `npm test` in `workers/cv-request` covers the rules; `npm run dev` there runs it locally with
+  Turnstile's test keys (see its `wrangler.toml`), and `npm run dev` here posts to it.
 
 ### Case studies are code
 

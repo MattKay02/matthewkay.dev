@@ -5,18 +5,41 @@
 #   npx wrangler secret put FORWARD_TO     Matthew's inbox (a verified Email Routing
 #                                          destination); a secret, so it isn't in this
 #                                          public repo
+#   npx wrangler secret put TURNSTILE_SECRET  the secret key of the "matthewkay.dev contact"
+#                                          Turnstile widget, for the form (src/form.js)
 # Then in Email Routing, point the hello@matthewkay.dev rule at this worker.
+#
+# Locally (npm run dev), .dev.vars (gitignored) sets FORWARD_TO, Turnstile's public test
+# secret, ALLOW_TEST_KEYS=true, ALLOWED_ORIGINS=http://localhost:3000 and
+# TURNSTILE_HOSTNAMES=example.com (what the test secret reports).
 name = "cv-request"
 # Matthew's personal Cloudflare account, which holds the matthewkay.dev zone (moved off
 # MGKCodes on 29 Oct 2026). Pinned so a deploy can't land in another account.
 account_id = "b3e34bfa1dce30e7409e923c2a71be6b"
 main = "src/index.js"
-# Email only: no public HTTP address.
-workers_dev = false
 compatibility_date = "2026-10-15"
+# No workers.dev address: the form posts to its own subdomain (the main domain points at
+# Vercel without Cloudflare's proxy, so it can't host a route).
+workers_dev = false
+
+[[routes]]
+pattern = "contact.matthewkay.dev"
+custom_domain = true
 
 [vars]
 SEND_FROM = "hello@matthewkay.dev"
+# The form: the pages that may post to it, and the hostnames a Turnstile token may come from.
+ALLOWED_ORIGINS = "https://matthewkay.dev"
+TURNSTILE_HOSTNAMES = "matthewkay.dev"
+
+# The form: a few messages a minute from one address (per Cloudflare location).
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 3
+  period = 60
 
 # The private CV, phone number and all: written by .github/workflows/cv.yml, read only here.
 # Workers KV rather than R2: it needs nothing switched on (or paid for) in the account.
