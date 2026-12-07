@@ -24,8 +24,8 @@ export const FRUNT: CaseStudy = {
   slug: 'frunt',
   name: 'frunt',
   apps: ['frunt'],
-  checked: '2026-10-06',
-  lastAdrRead: '0087',
+  checked: '2026-12-07',
+  lastAdrRead: '0104',
   source: "frunt's code",
   shot: {
     ...FRUNT_SCREENS.ask,
@@ -44,7 +44,7 @@ export const FRUNT: CaseStudy = {
     { label: 'What I made', text: "frunt turns a restaurant's own documents into cited answers and training for staff. Live on the web, the App Store, Google Play and WhatsApp. Built and run by me, solo." },
     { label: 'Why', text: 'I worked behind a bar. Training ticked a compliance box, and finding an answer meant spec sheets or asking a manager the same question again.' },
     { label: 'What I aimed for', text: "Answers staff can trust. Each one names its document, or frunt says it doesn't know." },
-    { label: 'Decisions', text: 'Allergen facts come from the database and a plain-code check, not a second AI. Every job reports that it ran. When features crowded out the answers, I froze them. When my own test found a safety gap, I fixed it the same day.' },
+    { label: 'Decisions', text: 'Allergen facts come from the database and a plain-code check, not a second AI, in answers and in training. Every job reports that it ran. When features crowded out the answers, I turned them off by default. When my own test found a safety gap, I fixed it the same day.' },
     { label: 'Where it landed', text: 'Live since 1 June 2026, on both app stores four weeks after the first commit, first paying venue on 14 June.' },
     { label: 'How I build it', text: 'Claude writes most of the code. Decision records, tests, a release gate and checking the real app keep it right.' },
     { label: 'What I learnt', text: 'Know what the product is, and build around it.' },
@@ -90,6 +90,9 @@ export const FRUNT: CaseStudy = {
     { date: '2026-09-21', text: 'Instagram studio live' },
     { date: '2026-09-28', text: 'Answers cite only the documents they used' },
     { date: '2026-10-06', text: 'Built a fixed test for the answers. Its first run found a safety gap, fixed the same day' },
+    { date: '2026-10-14', text: 'Answers moved to a newer model, only after it passed the same test' },
+    { date: '2026-10-24', text: 'A demo restaurant anyone can look round, with no sign-up' },
+    { date: '2026-10-30', text: 'Every course checked against the allergen matrix before staff see it' },
   ],
 
   decisions: [
@@ -111,9 +114,10 @@ export const FRUNT: CaseStudy = {
       rows: [
         { label: 'What happened', text: 'Allergen questions were answered like any other: search the documents, let the model phrase the answer. A confident "the brownie is nut-free" when the matrix says otherwise is a safety incident.' },
         { label: 'The options', text: 'A second AI to check the first. Refuse every allergen question. Or a plain-code check.' },
-        { label: 'What I chose', text: 'Allergen facts come from the database, read straight from the allergen matrix the manager confirmed, never from the model. A plain-code check reads every answer that names an allergen: it either adds the verified facts or replaces the whole answer with a refusal that points to the matrix.' },
+        { label: 'What I chose', text: 'Allergen facts come from the database, read straight from the allergen matrix the manager confirmed, never from the model. A plain-code check reads every answer that names an allergen: it either adds the facts from the matrix or replaces the whole answer with a refusal that points to the matrix.' },
         { label: 'Why not a second AI', text: '"A checker sharing the generator\'s model shares its blind spots." The cases the first model gets wrong are the ones a second model gets wrong too.' },
         { label: 'How it turned out', text: 'The model phrases the answer; it is never the source of an allergen fact.' },
+        { label: 'What I changed later', text: 'A matrix can be wrong at the source. In November, a real restaurant\'s published allergen pack, read against its own menus, had calamari with molluscs left blank, and frunt would have repeated it under "Verified". Answers now say "From your allergen matrix", and a plain-code check flags any dish whose menu names an allergen its row doesn\'t tick. It flags; the manager decides.' },
       ],
     },
     {
@@ -135,6 +139,7 @@ export const FRUNT: CaseStudy = {
         { label: 'The options', text: 'Delete the rota and briefs. Rename the product to something that explains itself. Turn it into an open-ended assistant.' },
         { label: 'What I chose', text: 'Freeze the rota and briefs (switched off, not deleted) and put the answers first. And a third test that every new feature must pass: do the restaurant\'s own documents make a hard job easy? The rota fails it: it never touches a document.' },
         { label: 'How it turned out', text: 'It shipped the same day: the rota and briefs switched off by default, and the website leading with the answers. The manager home became one screen on 28 Aug.' },
+        { label: 'Since then', text: 'On 14 Oct the rota and team chat came back as opt-in betas. They still fail the test, so they stay off by default, and a manager switches them on past a warning that they\'re in beta.' },
       ],
       quote: 'Selling the product became confusing because it was third in the list of features when you open the app.',
     },
@@ -156,13 +161,26 @@ export const FRUNT: CaseStudy = {
       rows: [
         { label: 'What happened', text: "I built a fixed test for frunt's answers: 38 questions asked of a restaurant I invented, marked by code, not by a model. Its first run failed three of the eight safety questions. Asked about a dish missing from the allergen matrix, frunt marked the model's guesses as verified instead of refusing." },
         { label: 'What I chose', text: "Fix the rule, not the wording. The list of every dish with a given allergen now only answers questions that ask for a list. A question about one dish the matrix doesn't have gets no facts, so frunt refuses it. Fixed and re-tested the same day." },
+        { label: 'Since then', text: 'The test decides model changes. Answers moved to a newer Claude model on 14 Oct only after it scored 38 of 38 with the whole safety floor, and its slowest answers took half as long. Every AI job in frunt now has its own test, and moves to a new model only when that test says so.' },
       ],
       liveEval: true,
+    },
+    {
+      title: 'Courses are checked before staff see them',
+      when: '27 – 31 Oct 2026',
+      adr: '0095 – 0097',
+      rows: [
+        { label: 'What happened', text: "Answers had a plain-code allergen check. Courses didn't: the manager's read was the only check. Writing a sample course for frunt's demo restaurant, two drafts out of two left the burger's sulphites off its allergen list, the last cell of a fifteen-column row. Both read fluently, so a busy manager would read past them." },
+        { label: 'What I chose', text: "Every course is checked against the venue's allergen matrix in code, and one that contradicts it can't be published. Figures its sources don't give, like a temperature, are flagged for the manager but never block: a figure can be right without being in the sources." },
+        { label: 'The one exception', text: 'Nothing in code can tell whether a quiz\'s marked answer is right. One food hygiene quiz marked raw poultry "on any available shelf", against its own lesson. So a second model reads every question and tries to prove the marked answer wrong. It can take a question out, never mark one right.' },
+        { label: 'How it turned out', text: 'On test venues, allergen courses with a real contradiction went from 5 of 7 to 1 of 9, and the publish rule stopped that one. A small sample, so every run of the course test measures it again.' },
+      ],
     },
   ],
 
   landed: [
     'Live: the manager web app, the staff app on the App Store and Google Play, answers on WhatsApp, the website with its UK-law guides, and the Instagram studio. Internal tools: the admin console, outreach and analytics.',
+    'A demo restaurant anyone can look round with no sign-up: the real dashboard, read-only, so it changes when frunt does.',
     'First paying venue: 14 June 2026.',
     'Both app stores four weeks after the first commit.',
   ],
@@ -185,7 +203,7 @@ export const FRUNT: CaseStudy = {
     rest: [
       { label: 'Write decisions down.', text: 'A record of why, written before the code, keeps a project on track, and keeps AI-written code honest.' },
       { label: 'Make failures loud.', text: 'If silence can mean "fine" or "broken", it will mean broken for weeks.' },
-      { label: 'Don\'t let AI check AI.', text: 'Where an answer must be right, check it with plain code that refuses.' },
+      { label: 'Don\'t let AI check AI where code can.', text: 'Where an answer must be right, check it with plain code that refuses. Where code can\'t tell, a second model may only take things away.' },
     ],
   },
 }

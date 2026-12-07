@@ -1,5 +1,5 @@
 // frunt's "how it was built" stop (see boards.ts). Dates are from frunt's git
-// history and decision records, read up to ADR 0087 on 6 Oct 2026.
+// history and decision records, read up to ADR 0104 on 7 Dec 2026.
 import type { CaseBoard } from './boards'
 
 export const FRUNT_BOARD: CaseBoard = {
@@ -21,6 +21,6 @@ export const FRUNT_BOARD: CaseBoard = {
   decisions: [
     'Allergen answers come from the database and a plain-code check, never from a second AI.',
     'When jobs failed without a word, every job started reporting that it ran.',
-    'When features crowded out the answers, I froze them.',
+    'When features crowded out the answers, I turned them off by default.',
   ],
 }

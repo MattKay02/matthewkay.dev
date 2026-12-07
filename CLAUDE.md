@@ -392,7 +392,8 @@ with a hover title and an `aria-label`. The dashed case-study placeholders are h
   describes: a new answer means new store pictures and frunt landing demo steps too.
   Instagram studio live since 21 Sep 2026. **WhatsApp is live** (Matthew, 6 Oct 2026; the live
   webhook answers, it doesn't 404, so `WHATSAPP_ENABLED` is on in production). The rota and briefs
-  are frozen in frunt (ADR 0076, 24 Aug 2026): never sell them on the board. Admin console and outreach + analytics are internal: no admin screenshots until they
+  were frozen on 24 Aug 2026 (ADR 0076) and came back on 14 Oct as opt-in betas (rota and team
+  chat), off by default and never the product's pitch: never sell them on the board. Admin console and outreach + analytics are internal: no admin screenshots until they
   can be captured from the demo restaurant, never a real customer's data.
 - **MGKFitness**: Run and Lift are live on both stores (checked 27 Oct 2026). Run: Google Play
   5 Oct, App Store 19 Oct (Apple rejected 1.0.0 on 16 Oct; 1.0.1 was approved). Lift: Google Play
@@ -429,7 +430,8 @@ with a hover title and an `aria-label`. The dashed case-study placeholders are h
   whose `index.html` and `404.html` send every path to the same path on matthewkay.dev. GitHub
   Pages on this repo is no longer needed (switching it off is Matthew's to do).
 - **Case studies**: frunt is public (its passing eval reached frunt-web's `main` on 14 Oct 2026).
-  Its words were last checked on 6 Oct, and frunt has ADRs 0088 to 0094 since: refresh it.
+  Its words were last checked on 7 Dec 2026, up to ADR 0104 (a Courses card, the rota's return as
+  betas and the matrix no longer called "verified" were added then).
   MGKFitness is approved (29 Oct 2026) and waits only on Lift's consent release (see "Case studies
   are code"). How I work next, in the same format and the same data-first way.
 - **How I work** is a first idea. **About** was rewritten on 19 Nov 2026 as the tour's close, from
