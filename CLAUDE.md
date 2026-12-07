@@ -156,12 +156,11 @@ scripts/fetch-stores.mjs   checks the App Store and Google Play: `npm run stores
 scripts/fetch-frunt.mjs    counts frunt's figures from its repo: `npm run frunt`
 scripts/fetch-mgk.mjs      counts MGKFitness's figures from its public repo: `npm run mgk`
 scripts/fetch-screens.mjs  reads the products' screens: `npm run screens`
-scripts/capture-sites.mjs  photographs the two product websites on the board (by hand): `npm run sites`
+scripts/capture-sites.mjs  photographs the three websites on the board (by hand): `npm run sites`
 scripts/build-cv.mjs       builds with the CV in it and prints /cv to out/cv.pdf: `npm run cv`
 scripts/build-og.mjs       photographs /og/ to out/og.png after a build: `npm run og`
 scripts/build-board.mjs    photographs the whole board to out/board-{light,dark}.jpg: `npm run board`
 scripts/build-readme.mjs   photographs the README visuals (light + dark, 2x): `npm run readme`
-scripts/capture-mgkcodes.mjs  photographs mgkcodes.com for About (by hand, when that site changes)
 scripts/headless.mjs       shared by both: serves out/ and launches headless Chrome
 scripts/vercel-*.sh        Vercel's install and build steps (see vercel.json)
 workers/cv-request/        hello@matthewkay.dev's email worker: forwards all mail, attaches the CV to CV requests
@@ -328,8 +327,9 @@ GPU layer in Safari, and two board-sized SVGs crashed iPhones on 6 Oct 2026. Boa
   **MGKFitness's feed has no `screens` list yet** (mgk-fitness PR #1 was never merged), so Run and
   Lift show the saved copies, drawn 30 Nov 2026 from Run 1.1.0 and Lift 2.0.1. The images in that
   repo's `web/public/screens/` are from 2 Oct, so merging the PR as it is would bring those back.
-- **The two website pictures are taken by hand.** `site-frunt-long` and `site-mgkfitness` are in no
-  feed, so they go stale whenever those sites change: run `npm run sites`, look at both, commit.
+- **The three website pictures are taken by hand.** `site-frunt-long`, `site-mgkfitness` and
+  `site-mgkcodes-long` (About) are in no feed, so they go stale whenever those sites change: run
+  `npm run sites` (or `npm run sites mgkcodes` for one), look at them, commit.
 
 ### Verify before saying it's done
 
