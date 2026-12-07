@@ -7,6 +7,7 @@ import { CopyRow } from './copy'
 import { MailSheet } from './MailSheet'
 import { CaseStudyViewer } from '@/case-studies/CaseStudyViewer'
 import { CASE_BOARDS } from '@/case-studies/boards'
+import { CERTIFICATES, CERT_ISSUER } from '@/data/path'
 import type { CaseStudy } from '@/case-studies/types'
 import Board from './Board'
 import { PART_IDS } from './products'
@@ -212,6 +213,12 @@ function GuideBody({ stop, onCase, onExplore, onGo, onTile }: {
           <span>Install them in Claude Code, Cursor or Codex</span>
           <CopyRow text={SKILLS_INSTALL} />
           <a href={`${LINKS.skills}#install`} target="_blank" rel="noopener">One at a time, or as Claude Code plugins ↗</a>
+        </div>
+      )}
+      {stop.extra === 'path' && (
+        <div className="layers">
+          <span>{CERTIFICATES.length} {CERT_ISSUER} certificates · on GitHub</span>
+          <div>{CERTIFICATES.map((c) => <a key={c.date} href={c.href} target="_blank" rel="noopener">{c.short} <span aria-hidden="true">↗</span></a>)}</div>
         </div>
       )}
       {stop.extra === 'studio' && (

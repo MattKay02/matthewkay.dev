@@ -15,6 +15,9 @@ import { FRUNT_SCREENS, MGK_SCREENS, phone, slide } from './screens'
 import { SHOW_FRUNT, SHOW_MGK } from '@/case-studies/flags'
 import { CASE_BOARDS, type CaseBoard } from '@/case-studies/boards'
 import { fmtShort } from '@/case-studies/format'
+import {
+  BUILDING_FROM, CERTIFICATES, CERT_ISSUER, LSBU, MOVED_TO_UK, OU, OU_STATUS, PRETORIA, RESTAURANT, monthYear, type When,
+} from '@/data/path'
 
 const d = (delay: string) => ({ '--d': delay }) as CSSProperties
 
@@ -278,6 +281,93 @@ function About() {
   )
 }
 
+// ---------- About: my path, year by year (src/data/path.ts) ----------
+/** Where the path starts, under the studio's row. */
+export const PATH_Y = 4900
+const PTH_LANE = 190, PTH_W = 1500 - PTH_LANE, PTH_FROM = 2021, PTH_YEARS = 7
+/** A date as a year with its fraction. A bare year is its middle as a point, or its start as an edge. */
+function yearAt(w: When, edge: 'mid' | 'start' | 'end' = 'mid') {
+  const y = +w.slice(0, 4)
+  if (w.length === 4) return y + (edge === 'mid' ? 0.5 : 0)
+  const m = +w.slice(5, 7) - 1
+  if (w.length === 7) return y + (m + (edge === 'start' ? 0 : edge === 'end' ? 1 : 0.5)) / 12
+  return y + m / 12 + (+w.slice(8, 10) - 1) / 365
+}
+const pthX = (yr: number) => PTH_LANE + ((yr - PTH_FROM) / PTH_YEARS) * PTH_W
+/** "Now" is the day the build last read GitHub, so the page and its hydration agree. */
+const NOW = gh.weeks.at(-1)?.at(-1)?.d ?? '2026-12-01'
+const PTH_LANES = ['Study', 'Courses', 'Work', 'Building'] as const
+/** The year row's height, each lane's, and where a lane's bars sit (its label sits above them). */
+const PTH_TOP = 50, PTH_ROW = 104, PTH_BAR = 70
+
+function Path() {
+  const lane = (k: (typeof PTH_LANES)[number]) => PTH_TOP + PTH_LANES.indexOf(k) * PTH_ROW
+  const bar = (k: (typeof PTH_LANES)[number], from: number, to: number) => ({ left: pthX(from), top: lane(k) + PTH_BAR, width: pthX(to) - pthX(from) })
+  const at = (k: (typeof PTH_LANES)[number], yr: number) => ({ left: pthX(yr), top: lane(k) })
+  const bottom = PTH_TOP + PTH_LANES.length * PTH_ROW
+  const now = yearAt(NOW)
+  const ou = yearAt(OU.start, 'start')
+  return (
+    <>
+      <div className="pth" data-c="about" style={{ left: 130, top: PATH_Y, width: 1500 }}>
+        <div className="pth-head">
+          <b>My path, year by year.</b>
+          <span className="pth-key" aria-hidden="true"><span><i className="pth-ring" /> Couldn&rsquo;t start: no student finance</span><span><i className="pth-plan" /> Registered</span></span>
+        </div>
+        <div className="pth-chart" role="img" aria-label={`${PRETORIA.school}, ${PRETORIA.from} to ${PRETORIA.to}. Moved to the UK in ${MOVED_TO_UK}. A place at ${LSBU.school} in ${LSBU.year}, and ${OU.school} from ${monthYear(OU.deferredFrom)}: neither could start without student finance. ${CERTIFICATES.length} ${CERT_ISSUER} certificates, ${monthYear(CERTIFICATES[0].date)} to ${monthYear(CERTIFICATES.at(-1)!.date)}. ${RESTAURANT.role} at ${RESTAURANT.place}, ${monthYear(RESTAURANT.from)} to ${monthYear(RESTAURANT.to)}. Building my own apps since ${monthYear(BUILDING_FROM)}. ${OU_STATUS}`}
+          style={{ height: bottom + 48 }}>
+          {Array.from({ length: PTH_YEARS }, (_, k) => (
+            <span key={k} className="pth-year" style={{ left: pthX(PTH_FROM + k + 0.5) }}>{PTH_FROM + k}</span>
+          ))}
+          {Array.from({ length: PTH_YEARS + 1 }, (_, k) => (
+            <i key={k} className="pth-grid" style={{ left: pthX(PTH_FROM + k), top: PTH_TOP, height: bottom - PTH_TOP }} />
+          ))}
+          {PTH_LANES.map((k) => <b key={k} className="pth-lane" style={{ top: lane(k), height: PTH_ROW }}>{k}</b>)}
+
+          {/* Study: two years in Pretoria, two places that student finance held up, then the plan. */}
+          <i className="pth-bar" style={bar('Study', yearAt(PRETORIA.from, 'start'), yearAt(PRETORIA.to, 'start'))} />
+          <span className="pth-lbl" style={at('Study', yearAt(PRETORIA.from, 'start'))}>University of Pretoria</span>
+          <i className="pth-ring" style={{ ...at('Study', yearAt(LSBU.year)), top: lane('Study') + PTH_BAR - 4 }} />
+          <span className="pth-lbl mid" style={at('Study', yearAt(LSBU.year))}>London South Bank</span>
+          <i className="pth-ring" style={{ ...at('Study', yearAt(OU.deferredFrom)), top: lane('Study') + PTH_BAR - 4 }} />
+          <i className="pth-plan" style={{ ...bar('Study', ou, PTH_FROM + PTH_YEARS), width: pthX(PTH_FROM + PTH_YEARS) - pthX(ou) - 14 }} />
+          {/* Its label ends at the deferred start, so "Now" falls between that and the place he's registered for. */}
+          <span className="pth-lbl end" style={{ ...at('Study', yearAt(OU.deferredFrom)), marginLeft: 10 }}>Open University</span>
+
+          {/* Courses: a dot per certificate (the cards below link to each). */}
+          {CERTIFICATES.map((c) => <i key={c.date} className="pth-dot" style={{ left: pthX(yearAt(c.date)), top: lane('Courses') + PTH_BAR - 2 }} />)}
+          <span className="pth-lbl" style={at('Courses', yearAt(CERTIFICATES[0].date) - 0.04)}>{CERTIFICATES.length} certificates</span>
+
+          {/* Work: full time in a London restaurant, where frunt's idea came from. */}
+          <i className="pth-bar" style={bar('Work', yearAt(RESTAURANT.from, 'start'), yearAt(RESTAURANT.to, 'end'))} />
+          <span className="pth-lbl" style={at('Work', yearAt(RESTAURANT.from, 'start'))}>{RESTAURANT.role}, {RESTAURANT.place.split(',')[0]}</span>
+
+          {/* Building: Liftio from its first commit, then the company, to today. */}
+          <i className="pth-bar open" style={bar('Building', yearAt(BUILDING_FROM, 'start'), now)} />
+          <span className="pth-lbl" style={at('Building', yearAt(BUILDING_FROM, 'start'))}>Liftio, MGKCodes</span>
+
+          <i className="pth-ev" style={{ left: pthX(yearAt(MOVED_TO_UK)), top: PTH_TOP, height: bottom - PTH_TOP }}><span>Moved to the UK</span></i>
+          <i className="pth-ev now" style={{ left: pthX(now), top: PTH_TOP, height: bottom - PTH_TOP }}><span>Now</span></i>
+        </div>
+      </div>
+      {/* The certificates, each linked to its PDF, then what's next. */}
+      {CERTIFICATES.map((c, k) => (
+        <a key={c.date} className="thread studio-fact pth-card" data-c="about" href={c.href} target="_blank" rel="noopener"
+          style={{ left: 130 + k * 381, top: PATH_Y + 700, width: 357 }}>
+          <span className="k">Certificate · {monthYear(c.date)}</span>
+          <b>{c.short}</b>
+          <p>From {CERT_ISSUER}. <span className="pth-go">See it on GitHub <span aria-hidden="true">↗</span></span></p>
+        </a>
+      ))}
+      <div className="thread studio-fact pth-card" data-c="about" style={{ left: 130 + 3 * 381, top: PATH_Y + 700, width: 357 }}>
+        <span className="k">Next · {monthYear(OU.start)}</span>
+        <b>{OU.course}</b>
+        <p>{OU.school}, {OU.credit}.</p>
+      </div>
+    </>
+  )
+}
+
 /** How I work, in two columns sized for the camera: a 1440px screen reads about 1,400 board px
  * across, so the frame's full width is never readable at once. Left, the five steps down the page
  * with every skill under its step; right, three skills told as the problem that made them. */
@@ -307,14 +397,17 @@ function HowIWork() {
 }
 
 /** Contact mirrors the hero: links on the left, Request CV in the photo's column. The CV is emailed on request, never published. */
+/** The last frame, under About (its frame label needs 160 board px clear above it). */
+export const CONTACT_Y = 6120
+
 function Contact() {
   return (
     <>
-      <Title c="contact" x={120} y={5035} size={200}>Let&apos;s</Title>
-      <Title c="contact" x={470} y={5130} size={320} outline xl>Talk</Title>
-      <div className="contactline" data-c="contact" style={{ left: 130, top: 5440 }}>{LINKS.email}</div>
-      <div className="hero-links" data-c="contact" style={{ left: 130, top: 5520 }}><IconLinks size="lg" /></div>
-      <a className="hcv" data-c="contact" href={CV_REQUEST} style={{ left: 1273, top: 5520 }}>Request CV<FiMail aria-hidden="true" /></a>
+      <Title c="contact" x={120} y={CONTACT_Y + 35} size={200}>Let&apos;s</Title>
+      <Title c="contact" x={470} y={CONTACT_Y + 130} size={320} outline xl>Talk</Title>
+      <div className="contactline" data-c="contact" style={{ left: 130, top: CONTACT_Y + 440 }}>{LINKS.email}</div>
+      <div className="hero-links" data-c="contact" style={{ left: 130, top: CONTACT_Y + 520 }}><IconLinks size="lg" /></div>
+      <a className="hcv" data-c="contact" href={CV_REQUEST} style={{ left: 1273, top: CONTACT_Y + 520 }}>Request CV<FiMail aria-hidden="true" /></a>
     </>
   )
 }
@@ -358,15 +451,16 @@ export default function Board() {
       <Frame c="frunt" x={1740} y={30} w={2920} h={1910} label="01 · frunt · main project" />
       <Frame c="other" x={100} y={1320} w={1560} h={1440} label="03 · Other work" />
       <Frame c="mgk" x={1740} y={2070} w={2920} h={1940} label="02 · MGKFitness" />
-      <Frame c="about" x={100} y={2880} w={1560} h={1960} label="05 · About" />
+      <Frame c="about" x={100} y={2880} w={1560} h={3080} label="05 · About" />
       <Frame c="how" x={1740} y={4140} w={2920} h={2080} label="04 · How I work" />
-      <Frame c="contact" x={100} y={5000} w={1560} h={640} label="06 · Contact" />
+      <Frame c="contact" x={100} y={CONTACT_Y} w={1560} h={640} label="06 · Contact" />
       <Hero />
       <Frunt />
       <MgkFitness />
       <MgkWires />
       <OtherWork />
       <About />
+      <Path />
       <HowIWork />
       <Contact />
     </>

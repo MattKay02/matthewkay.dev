@@ -5,10 +5,11 @@
 // Rects are [x, y, width, height] in board pixels.
 
 import { SHOW_FRUNT, SHOW_MGK } from '@/case-studies/flags'
+import { OU, longMonthYear } from '@/data/path'
 
 export type Cluster = 'hero' | 'all' | 'frunt' | 'mgk' | 'other' | 'how' | 'about' | 'contact'
 export type Rect = [number, number, number, number]
-export type Extra = 'heroProof' | 'slots' | 'slotsOne' | 'fruntApps' | 'mgkApps' | 'skills' | 'stories' | 'studio' | 'contact' | 'case'
+export type Extra = 'heroProof' | 'slots' | 'slotsOne' | 'fruntApps' | 'mgkApps' | 'skills' | 'stories' | 'studio' | 'path' | 'contact' | 'case'
 
 export interface Stop {
   c: Cluster
@@ -26,7 +27,7 @@ export interface Stop {
   study?: string
 }
 
-export const WORLD = { w: 4760, h: 6310 }
+export const WORLD = { w: 4760, h: 6850 }
 
 /** The dashed case-study placeholders. Off until the first case study exists. */
 export const SHOW_SLOTS = false
@@ -166,7 +167,15 @@ export const stops: Stop[] = [
     body: "I had the idea for MGKCodes, my software studio, in 2023. It became real in 2026, when I set it up as a full business, before my first app reached the App Store. frunt, Run and Lift all ship through it, and it's just me: I design, build, release and market each one.",
   },
   {
-    c: 'contact', r: [100, 5000, 1560, 640], m: [100, 5020, 1560, 600], nav: 'Contact',
+    // The path so far (src/data/path.ts; Matthew, 7 Dec 2026): his degree reads as a plan that student finance
+    // held up twice, not one he dropped, with every year since filled by work, courses or his own apps.
+    c: 'about', r: [100, 4870, 1560, 1090], nav: 'About: my path',
+    extra: 'path',
+    title: "My degree is the one thing I haven't finished, yet.",
+    body: `I studied for two years in Pretoria, then moved to the UK in 2023. I've had a university place twice since, and both times couldn't start without student finance, so I kept working, learning and building. I'm registered with the Open University for ${longMonthYear(OU.start)}.`,
+  },
+  {
+    c: 'contact', r: [100, 6120, 1560, 640], m: [100, 6140, 1560, 600], nav: 'Contact',
     extra: 'contact',
     title: "Hiring? Let's talk.",
   },

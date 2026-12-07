@@ -78,6 +78,8 @@ html.cv-open { overflow: hidden; }
 
 .cv-entry + .cv-entry { margin-top: 1.4mm; }
 .cv-entry p { margin-top: .4mm !important; color: #3a3a3a; }
+/* The certificates: each name links to its PDF on GitHub, split by a quiet dot. */
+.cv-links a + a::before { content: " · "; color: #9a9a9a; }
 
 @page { size: A4; margin: 0; }
 @media print {

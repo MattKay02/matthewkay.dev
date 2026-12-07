@@ -7,6 +7,7 @@
 // and the public line about Matthew is SUMMARY, not the CV's profile.
 import { FRUNT_PUBLISHED, MGK_PUBLISHED } from '@/case-studies/flags'
 import { cv } from '@/data/cv'
+import { CERTIFICATES, CERT_ISSUER, PATH_LINES } from '@/data/path'
 import { appStatus, statusText, type AppKey } from '@/workbench/apps'
 import { FRUNT_PARTS, MGK_PARTS, type Part } from '@/workbench/products'
 import { LINKS, SKILLS_INSTALL, stops } from '@/workbench/stops'
@@ -35,6 +36,10 @@ export function jsonLd() {
         address: { '@type': 'PostalAddress', addressLocality: cv.location.split(',')[0], addressCountry: 'GB' },
         sameAs: [LINKS.github, LINKS.linkedin, LINKS.x],
         worksFor: { '@id': STUDIO }, knowsAbout: skills(),
+        hasCredential: CERTIFICATES.map((c) => ({
+          '@type': 'EducationalOccupationalCredential', name: c.name, credentialCategory: 'certificate',
+          recognizedBy: { '@type': 'Organization', name: CERT_ISSUER }, dateCreated: c.date, url: c.href,
+        })),
       },
       { '@type': 'Organization', '@id': STUDIO, name: 'MGKCodes', url: LINKS.mgkcodes, founder: { '@id': PERSON } },
       ...APPS.map((key) => {
@@ -85,6 +90,10 @@ export function llmsText(): string {
     'The site is one board that a camera moves across as you scroll. This is the text of each stop.',
     '',
     tour.join('\n\n'),
+    '',
+    '## My path',
+    '',
+    ...PATH_LINES.map((l) => `- ${l.href ? `[${l.text}](${l.href})` : l.text}`),
     '',
     '## My Claude Code skills',
     '',
