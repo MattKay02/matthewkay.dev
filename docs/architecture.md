@@ -26,7 +26,7 @@ src/workbench/skills-data.ts  skills snapshots, types and text helpers (server-s
 src/workbench/controller.ts  camera, rotation, focus, minimap, measurements, input
 src/workbench/Workbench.tsx  React shell: top bar, guide panel, minimap, stage
 src/workbench/products.ts the flagships' parts (tiles, chips, text version)
-src/workbench/TourText.tsx the tour as hidden text for screen readers and crawlers
+src/workbench/PhonePage.tsx the tour as one page on phones; elsewhere hidden text for screen readers and crawlers
 src/seo/describe.ts       JSON-LD and /llms.txt from the page's own data
 app/og/, app/llms.txt/    the share image's page; /llms.txt (static route handler)
 src/workbench/apps.tsx    app statuses (appStatus, liveOn) and the AppRow component
@@ -107,7 +107,7 @@ If the name is ever too wide, it's scaled so at least one column stays clear bef
   `problem`, what it does and its `evidence` image (light and dark files; only the current
   look's loads), or its `flow` without one. With nothing featured, skills with evidence are told.
   Pieces that arrive with the live list join the current stop's state (a `MutationObserver` in
-  `controller.ts`), so a new skill is never dimmed. `TourText` and `/llms.txt` list the same
+  `controller.ts`), so a new skill is never dimmed. The phone page and `/llms.txt` list the same
   skills from the snapshot, with why each exists, their test results and what each picture shows.
 - **App statuses**: `scripts/fetch-stores.mjs` asks Apple's lookup API (by app id, UK store) and
   loads each Google Play listing (a 200 means it's public), then writes `src/data/stores.json`.

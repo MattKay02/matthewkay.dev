@@ -5,6 +5,7 @@ import { FiMail, FiMoon, FiSun } from 'react-icons/fi'
 import { ExploreViewer } from './Explore'
 import { CopyRow } from './copy'
 import { MailSheet } from './MailSheet'
+import { PHONE_MQ, PhonePage } from './PhonePage'
 import { CaseStudyViewer } from '@/case-studies/CaseStudyViewer'
 import { CASE_BOARDS } from '@/case-studies/boards'
 import { CERTIFICATES, CERT_ISSUER } from '@/data/path'
@@ -56,13 +57,23 @@ export default function Workbench({ caseStudies = [] }: { caseStudies?: CaseStud
       ticks: ticks.current, mini: mini.current, zoomRead: zoomRead.current, xyRead: xyRead.current, you: you.current,
     }
     if (Object.values(els).some((el) => !el)) return
-    const a = mountWorkbench(els as { [K in keyof typeof els]: NonNullable<(typeof els)[K]> }, stops, setShown)
-    api.current = a
+    // Phones get the phone page (PhonePage.tsx), which CSS shows in place of the board: the camera never
+    // starts there. A tablet turned or resized into a phone's shape (or back) swaps between the two.
+    const phone = matchMedia(PHONE_MQ)
+    const sync = () => {
+      if (phone.matches) { api.current?.destroy(); api.current = null; return }
+      api.current ??= mountWorkbench(els as { [K in keyof typeof els]: NonNullable<(typeof els)[K]> }, stops, setShown)
+    }
+    sync()
+    phone.addEventListener('change', sync)
     if (document.documentElement.dataset.theme === 'dark') { setDark(true); paintThemeColor(true) }
-    if (location.hash === '#cv') a.goCluster('contact') // old links to the CV land where it can be requested
+    if (location.hash === '#cv') { // old links to the CV land where it can be requested
+      if (api.current) api.current.goCluster('contact')
+      else document.getElementById('pp-ch-contact')?.scrollIntoView()
+    }
     const hash = location.hash.slice(1)
     if (caseStudies.some((s) => s.slug === hash)) setCaseOpen(hash) // /#frunt, /#mgkfitness: straight to a case study
-    return () => { a.destroy(); api.current = null }
+    return () => { phone.removeEventListener('change', sync); api.current?.destroy(); api.current = null }
   }, [])
 
   const toggleTheme = () => {
@@ -136,6 +147,8 @@ export default function Workbench({ caseStudies = [] }: { caseStudies?: CaseStud
         </div>
         <p className="hint">Scroll, use the ← → keys, or drag to look around</p>
       </aside>
+
+      <PhonePage onCase={openCase} onExplore={openExplore} />
 
       <ExploreViewer open={exploreOpen} onClose={closeExplore} />
       <CaseStudyViewer study={caseStudies.find((s) => s.slug === caseOpen) ?? null} open={caseOpen !== null} onClose={closeCase} />

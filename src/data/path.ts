@@ -1,5 +1,5 @@
 // Matthew's path so far: where he studied, worked and built, by date. One file for the About
-// board's timeline, its text versions (TourText, /llms.txt, the JSON-LD) and the CV's education
+// board's timeline, the phone page, the text versions (/llms.txt, the JSON-LD) and the CV's education
 // section, so the site and the CV can't tell different stories.
 //
 // Why it's on the site (Matthew, 7 Dec 2026): a recruiter reading "a BSc from 2021, unfinished"
@@ -58,13 +58,15 @@ export const longMonthYear = (w: When) => (w.length >= 7 ? `${LONG[+w.slice(5, 7
 /** The plan, in one line: what the site and the CV both say about the degree. */
 export const OU_STATUS = `Registered for ${longMonthYear(OU.start)}, ${OU.credit}.`
 
-/** The path as plain lines in date order, for the text versions of the page (TourText, /llms.txt). */
-export const PATH_LINES: { text: string; href?: string }[] = [
-  { text: `${PRETORIA.from} to ${PRETORIA.to}: ${PRETORIA.course} at the ${PRETORIA.school}. Two years of study (${PRETORIA.topics}).` },
-  { text: `${MOVED_TO_UK}: moved to the UK.` },
-  { text: `${LSBU.year}: a place at ${LSBU.school}, which I couldn't take up without student finance.` },
-  { text: `${monthYear(RESTAURANT.from)} to ${monthYear(RESTAURANT.to)}: ${RESTAURANT.role.toLowerCase()} at ${RESTAURANT.place}, where the idea for frunt came from.` },
-  ...CERTIFICATES.map((c) => ({ text: `${monthYear(c.date)}: ${c.name}, a certificate from ${CERT_ISSUER}.`, href: c.href })),
-  { text: `${monthYear(BUILDING_FROM)}: started building my own apps, with Liftio. MGKCodes Ltd followed in February 2026.` },
-  { text: `${longMonthYear(OU.start)}: ${OU.course} at ${OU.school}, ${OU.credit}. Registered, and deferred from ${longMonthYear(OU.deferredFrom)} while student finance is arranged.` },
+/** The path in date order, for the phone page and the text versions (/llms.txt). `next` marks the plan. */
+export const PATH_LINES: { when: string; text: string; href?: string; next?: boolean }[] = [
+  { when: `${PRETORIA.from} to ${PRETORIA.to}`, text: `${PRETORIA.course} at the ${PRETORIA.school}. Two years of study (${PRETORIA.topics}).` },
+  { when: MOVED_TO_UK, text: 'Moved to the UK.' },
+  { when: LSBU.year, text: `A place at ${LSBU.school}, which I couldn't take up without student finance.` },
+  { when: `${monthYear(RESTAURANT.from)} to ${monthYear(RESTAURANT.to)}`, text: `${RESTAURANT.role} at ${RESTAURANT.place}, where the idea for frunt came from.` },
+  ...CERTIFICATES.map((c) => ({ when: monthYear(c.date), text: `${c.name}, a certificate from ${CERT_ISSUER}.`, href: c.href })),
+  { when: monthYear(BUILDING_FROM), text: 'Started building my own apps, with Liftio. MGKCodes Ltd followed in February 2026.' },
+  { when: longMonthYear(OU.start), text: `${OU.course} at ${OU.school}, ${OU.credit}. Registered, and deferred from ${longMonthYear(OU.deferredFrom)} while student finance is arranged.`, next: true },
 ]
+/** One path line as a sentence, for plain text. */
+export const pathLine = (l: (typeof PATH_LINES)[number]) => `${l.when}: ${l.text}`
