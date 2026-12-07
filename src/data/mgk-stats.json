@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-10-27T16:10:07.049Z",
+  "generatedAt": "2026-12-07T18:19:21.697Z",
   "ref": "main",
-  "commit": "8d184a6",
-  "decisionRecords": 52,
+  "commit": "a0c44f8",
+  "decisionRecords": 56,
   "latestAdr": {
-    "run": "0049",
-    "lift": "0003"
+    "run": "0050",
+    "lift": "0006"
   },
-  "testFiles": 328,
-  "migrations": 26,
+  "testFiles": 351,
+  "migrations": 27,
   "edgeFunctions": 4,
   "consent": {
-    "run": false,
-    "lift": false
+    "run": true,
+    "lift": true
   }
 }

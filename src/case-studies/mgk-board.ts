@@ -1,6 +1,6 @@
 // MGKFitness's "how it was built" stop (see boards.ts). Dates are from the
-// mgk-fitness repo's history and decision records (Run 0049, Lift 0004) and the
-// stores, read on 27 Oct 2026. The story starts at Run; Liftio is background.
+// mgk-fitness repo's history and decision records (Run 0050, Lift 0006) and the
+// stores, read on 7 Dec 2026. The story starts at Run; Liftio is background.
 import type { CaseBoard } from './boards'
 
 export const MGK_BOARD: CaseBoard = {

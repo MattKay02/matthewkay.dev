@@ -55,7 +55,9 @@
 .cs-card { margin-top: 18px; padding: 22px 26px 24px; border: 1px solid var(--line); border-radius: calc(var(--r-art) * 1.2); }
 .cs-card header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
 .cs-card h3 { margin: 0; font: var(--ttl-weight) 23px/1.2 var(--display); letter-spacing: -.015em; color: var(--strong); }
-.cs-card header span { margin-left: auto; white-space: nowrap; }
+/* The date and the ADR each stay whole; on a narrow phone the ADR drops to a second line. */
+.cs-card header > span { margin-left: auto; text-align: right; }
+.cs-card header > span > span { white-space: nowrap; }
 .cs-card dl { display: grid; gap: 12px; margin: 16px 0 0; }
 .cs-card dt { font-size: 13px; font-weight: 600; color: var(--strong); }
 .cs-card dd { margin: 2px 0 0; font-size: 16px; line-height: 1.58; }
@@ -88,7 +90,7 @@
   .cs-facts div, .cs-tldr div { grid-template-columns: 1fr; gap: 2px; }
   .cs-tldr { padding: 18px; }
   .cs-card { padding: 18px; }
-  .cs-card header span { margin-left: 0; }
+  .cs-card header span { margin-left: 0; text-align: left; }
   .cs-figs { grid-template-columns: repeat(2, 1fr); }
   .cs-time li { grid-template-columns: 64px 1fr; gap: 12px; }
   .cs-sec { margin-top: 40px; }
