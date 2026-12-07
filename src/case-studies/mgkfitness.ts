@@ -11,14 +11,16 @@
 // alone until Lift's is deployed.
 //
 // Matthew's rules for this one (27 Oct): the story starts at Run, with Liftio as
-// background. Competitors' prices, never their names (checked on the UK App
-// Store, 27 Oct 2026: £8.99 and £15.99 a month). Never "I wanted one app", and
+// background. Competitors' prices, never their names: £8.99 and £15.99 a month
+// are what they cost when Matthew decided to build Run. They're dated context,
+// so they stay when the apps' prices change (Matthew, 7 Dec 2026, when the plan
+// app had gone up to £17.99). Never "I wanted one app", and
 // never one subscription for the suite: Run and Lift each have their own.
 // Never say one app reads the other's training: nothing does yet.
 //
 // KEEPING IT TRUE: `checked` is the day these words were last verified against
 // the mgk-fitness repo, and `lastAdrRead` the last records read in each app's
-// set. `npm run mgk` lists newer ones. Re-check the competitors' prices too.
+// set. `npm run mgk` lists newer ones.
 import stats from '@/data/mgk-stats.json'
 import { liveOn } from '@/workbench/apps'
 import { IMG } from '@/workbench/parts'

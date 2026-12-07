@@ -288,7 +288,9 @@ study's stop is `extra: 'case'` with a `study` slug into `CASE_BOARDS` (`boards.
   says the server refuses without a yes for **Run** only; Lift's card line says the app asks and
   keeps the answer on the account. Change that line once Lift's check is deployed.
 - **Matthew's rules for its copy (27 Oct):** the story starts at Run (25 Jul 2026), Liftio is
-  background. Competitors' prices, never their names (re-check them). Never "I wanted one app",
+  background. Competitors' prices, never their names. The prices are what those apps cost when he
+  decided to build Run, told in the past tense: context with a date on it, so they stay as they
+  are when the apps' prices change (Matthew, 7 Dec 2026). Never "I wanted one app",
   never one subscription for the suite (Run and Lift each have their own), and never that one app
   reads the other's training.
 - **Figures**: `npm run mgk` (every build) counts decision records (Run's and Lift's sets),
