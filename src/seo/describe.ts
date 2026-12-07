@@ -7,7 +7,7 @@
 // and the public line about Matthew is SUMMARY, not the CV's profile.
 import { FRUNT_PUBLISHED, MGK_PUBLISHED } from '@/case-studies/flags'
 import { cv } from '@/data/cv'
-import { CERTIFICATES, CERT_ISSUER, PATH_LINES } from '@/data/path'
+import { CERTIFICATES, CERT_ISSUER, PATH_LINES, pathLine } from '@/data/path'
 import { appStatus, statusText, type AppKey } from '@/workbench/apps'
 import { FRUNT_PARTS, MGK_PARTS, type Part } from '@/workbench/products'
 import { LINKS, SKILLS_INSTALL, stops } from '@/workbench/stops'
@@ -93,7 +93,7 @@ export function llmsText(): string {
     '',
     '## My path',
     '',
-    ...PATH_LINES.map((l) => `- ${l.href ? `[${l.text}](${l.href})` : l.text}`),
+    ...PATH_LINES.map((l) => `- ${l.href ? `[${pathLine(l)}](${l.href})` : pathLine(l)}`),
     '',
     '## My Claude Code skills',
     '',

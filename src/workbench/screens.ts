@@ -30,6 +30,14 @@ export const FRUNT_SCREENS = {
   staffTraining: screen('frunt', 'staff-training', { img: 'frunt-m-training', w: 560, h: 1214, alt: 'frunt staff app, training: courses passed and the course up next' }),
 }
 
+/** The manager app's screens, in the order its laptop shows them, with the name on each tab. */
+export const FRUNT_SLIDES = [
+  { screen: FRUNT_SCREENS.home, title: 'Home' },
+  { screen: FRUNT_SCREENS.ask, title: 'Answers' },
+  { screen: FRUNT_SCREENS.documents, title: 'Documents' },
+  { screen: FRUNT_SCREENS.training, title: 'Training' },
+]
+
 /** MGKFitness's screens on the board, by its ids (mgk-fitness web/app/studio.json/screens.ts). Liftio 1.4 is retired and stays saved. */
 export const MGK_SCREENS = {
   liftLog: screen('mgkfitness', 'lift-log', { img: 'lift-log', w: 560, h: 1214, alt: 'Lift logging a workout' }),

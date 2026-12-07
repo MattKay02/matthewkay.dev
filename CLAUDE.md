@@ -15,10 +15,12 @@ Its job is to get Matthew interviews. Winning clients is mgkcodes.com's job, not
 
 ## The concept: the Workbench
 
-One board of real work. Native page scroll moves a camera through the stops (on touch screens only
+One board of real work. Native page scroll moves a camera through the stops (on tablets only
 Back and Next do, see Design rules); a guide panel on the
-left (a bottom sheet on phones) tells the story. Visitors can click a frame to jump, click a
+left (a bottom sheet on narrow screens) tells the story. Visitors can click a frame to jump, click a
 product "part" to zoom to it, drag to look around (springs back), use ← → keys, or the minimap.
+**Phones don't get the board**: they get the phone page, the same stops as one page to scroll (see
+Design rules).
 
 Order: Hero → the whole board → **frunt** (problem, sourced answers, the whole system) →
 **MGKFitness** (Liftio, the rebuild, the suite, the whole system) → Other work → **How I work** (the
@@ -61,39 +63,47 @@ pipeline, then three problems) → About (why I build, then MGKCodes, then my pa
   time (How I work's two columns). After a layout change, measure the on-screen text size at
   each stop, not just the look.
 - **Motion carries meaning**: pin and play, never hijack scroll speed. Reduced motion means cuts,
-  no rotation, no cursor animation. Phones get a bottom-sheet guide and framing that favours
+  no rotation, no cursor animation. Narrow screens get a bottom-sheet guide and framing that favours
   phone screens.
-- **Touch devices get the light board** (`(hover: none) and (pointer: coarse)`): a board that isn't a
+- **Phones get a page, not the board** (Matthew, 7 Dec 2026: two people struggled with the site on
+  phones, and on a phone the board's text can't be shown bigger than about 9px). A phone is a touch
+  screen up to 760px wide or 500px tall (`PHONE_MQ` in `PhonePage.tsx`, the same query at the end of
+  `globals.css`). There `PhonePage.tsx` replaces the board: every stop is a section in order (its
+  title, its body or `pbody` where the body talks about the tour, then what it shows: screens in
+  Apple's frames, lit and in colour, parts, milestones, stories), each chapter opening with the
+  board's two-line heading. The board isn't shown, its lazy images never load and the camera never
+  starts (`Workbench.tsx`). Explore the board stays, as a button. Sizes are in rem so the phone's
+  text setting scales them: body 1rem, nothing under 12px. After a change, run it at 360, 390 and
+  412px wide with touch emulation, in both themes and at 150% and 200% text: no sideways scroll,
+  nothing under 12px. Board-only content (`content.ts`) feeds both, so a stop's words and pictures
+  never drift between the two. On every other screen the page is the tour's text version: visually
+  hidden, its pictures and buttons not rendered.
+- **Tablets get the light board** (`(hover: none) and (pointer: coarse)`, wider than a phone): a board that isn't a
   GPU layer at rest, no frosted-glass blur, no wandering cursor, no fades and light shadows. iPhone
   Safari stalled and crashed on the full version (6 Oct 2026). Between stops the board flies the
   desktop camera's own path (eased, log zoom, pulling back on long moves) as one Web Animation of its
   transform (GPU), starting only once the guide card has settled, so it never restarts mid-flight; the
   dot grid (`.dots`) fades out and frame labels hide for the flight. Flights after the first are timed,
-  and a phone that clearly struggles twice (or crashed mid-flight, marked by `wb-glide2: trying` in
+  and a tablet that clearly struggles twice (or crashed mid-flight, marked by `wb-glide2: trying` in
   localStorage) gets a directional slide instead, for good. The images of the stops either side are
   decoded ahead so none decodes mid-flight. **Explore
   the board** (on the whole-board stop, touch only) opens a pinch-and-drag picture of the whole board,
   photographed on every deploy (`npm run board`). The camera loop writes to the page only when a value
   changes, so a resting page does no work.
-- **Touch screens move only by the buttons** (Matthew, 30 Oct 2026: a stray swipe jumped the tour).
+- **Tablets move only by the buttons** (Matthew, 30 Oct 2026: a stray swipe jumped the tour).
   There the page doesn't scroll at all (`html.stepped`, set by `controller.ts`): Back, Next, the
   progress bar and taps on the board change the stop, and a long guide card scrolls inside itself.
   The stop is kept in sessionStorage (`wb-stop`) so a reload lands back on it. Desktop keeps the
   scroll-driven camera at every width. Button hover styles are mouse-only (`@media (hover: hover)`),
-  or a tapped Next stays inverted. Copy on any stop must not tell phone visitors to scroll.
-- **A phone's camera frames a whole subject, never part of one** (Matthew, 19 Nov 2026: content was
-  cut). Each stop's `m` holds its subject whole (the brief with its logo, a phone with its callout, all
-  six parts, every story card), and on touch screens the light follows the camera: what `m` frames
-  stays lit and the rest of the board, its own project included, dims. The board is too dense for
-  neighbours never to show at a phone's edges, so they show dimmed. After changing `m` or the board,
-  step through every stop at 390 x 780 and 390 x 664 and list what a stop cuts through: lit items cut
-  must be zero.
-- **The phone guide card never needs scrolling** at iPhone 13 Pro size with Safari's bar showing
-  (390 x 664): chip lists are one sideways-swipe row, the skills install line and the Intro's link
-  icons are hidden on phones, and Back/Next stay pinned to the card's bottom. Re-check all stops at
-  that size when adding copy to a stop. The iPhone SE (375 x 553) still has five stops that scroll
-  (the Intro, frunt's whole system and both case-study stops, 29 Oct 2026, and About: my path,
-  7 Dec); fixing them means cutting copy, so it's Matthew's call.
+  or a tapped Next stays inverted. Copy on any stop must not tell touch visitors to scroll.
+- **A narrow screen's camera frames a whole subject, never part of one** (Matthew, 19 Nov 2026:
+  content was cut). Each stop's `m` (used up to 1024px wide) holds its subject whole (the brief with
+  its logo, a phone with its callout, all six parts, every story card), and on touch screens the
+  light follows the camera: what `m` frames stays lit and the rest of the board, its own project
+  included, dims. Since 7 Dec 2026 that means portrait tablets, since phones get the phone page.
+  After changing `m` or the board, step through every stop on a portrait tablet (768 x 1024) and
+  list what a stop cuts through: lit items cut must be zero. The rules that kept the guide card from
+  scrolling at 390 x 664 went with the board on phones.
 - **Copy**: plain, short, specific, from the reader's side. No em dashes in on-page copy, no
   buzzwords, no AI-sounding filler. **Statuses must be true** (see Facts) and go stale, so check
   them before every launch.
@@ -118,13 +128,15 @@ src/workbench/
   stops.ts             the tour: camera rects (desktop r, phone m), panel copy, links
   Board.tsx            the board layout in board pixels
   products.ts          each flagship's "parts" (tile copy, statuses, focus rects)
-  TourText.tsx         the whole tour as hidden text, for screen readers and crawlers
+  PhonePage.tsx        phones: the tour as one page to scroll; elsewhere the hidden text version
+  content.ts           the board's own words and pictures that aren't stops (frunt's brief, Other work,
+                       About, How I work's steps), shared by the board and the phone page
   parts.tsx            building blocks: Frame, Title, Note, MacBook, IPhone, Browser, Tile, Shot…
   Skills.tsx           How I work: the pipeline (steps, a row per skill) and three stories (problem,
                        skill, real output); read live from the skills repo's skills.json and
                        tests.json (useSkills)
   skills-data.ts       the skills snapshots, types and text helpers (server-safe, used by
-                       TourText and /llms.txt as well as the board)
+                       the phone page and /llms.txt as well as the board)
   controller.ts        the camera and everything per-frame (imperative; returns destroy())
   Workbench.tsx        React shell: top bar, guide panel, minimap, stage
   apps.tsx             app statuses and AppRow (icon, name, status, store and website buttons)
@@ -349,15 +361,17 @@ GPU layer in Safari, and two board-sized SVGs crashed iPhones on 6 Oct 2026. Boa
 ### Verify before saying it's done
 
 `npm run build` passes (TypeScript included). Check the dev server at desktop width and at 390px
-(phone), with no console errors. Check reduced motion when touching animation. The `run` and
+with touch emulation (the phone page; a plain narrow window still gets the board), with no console
+errors. Check reduced motion when touching animation. The `run` and
 `lighthouse-audit` skills cover launching and performance checks.
 
 ## Read by machines (search engines, AI tools, link previews)
 
 Everything here is generated from the same data as the page; never hand-write any of it.
-- **Text version**: `TourText.tsx` puts every stop's words (the panel only renders the current
-  one), the parts and the links into the HTML, visually hidden. The hero's `h1` reads "Matthew
-  Kay" (the visible "Kay" is a separate element).
+- **Text version**: `PhonePage.tsx` puts every stop's words (the panel only renders the current
+  one), the parts and the links into the HTML, visually hidden off phones (on phones it's the page
+  itself). The hero's `h1` reads "Matthew Kay" (the visible "Kay" is a separate element); the phone
+  page's own `h1` is hidden off phones, so there's one either way.
 - **Structured data**: `src/seo/describe.ts` → JSON-LD on the homepage (ProfilePage, Person,
   MGKCodes as Organization, frunt / Run / Lift as SoftwareApplication with live stores).
 - **`/llms.txt`**: the same module, as Markdown for AI tools (llmstxt.org). robots.txt allows
@@ -463,8 +477,8 @@ with a hover title and an `aria-label`. The dashed case-study placeholders are h
 - **CV numbers**: deliberately none for now (Matthew, 5 Oct: "nothing yet worth putting on").
   Don't push for metrics; suggest them only when a real milestone lands (e.g. Run's first month
   in the stores, several restaurants on frunt), as totals only.
-- **Accessibility / SEO**: the tour exists as hidden text (`TourText.tsx`); a visible plain list
-  view of the work alongside the board is still an option.
+- **Accessibility / SEO**: the tour exists as hidden text (`PhonePage.tsx`), shown as the page itself
+  on phones; a visible plain list view of the work alongside the board on desktop is still an option.
 
 ## Developer
 

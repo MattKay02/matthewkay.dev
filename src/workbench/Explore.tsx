@@ -1,8 +1,9 @@
 'use client'
 
 // Explore: the whole board as one picture (photographed on every deploy by scripts/build-board.mjs) to
-// pinch and drag freely. Phones get the live board as a guided tour; this is how they wander. Safari
-// zooms an image on the GPU without redrawing anything, which the live board can't do on a phone.
+// pinch and drag freely. Tablets get the live board as a guided tour and phones the phone page; this is
+// how both wander the board. Safari zooms an image on the GPU without redrawing anything, which the live
+// board can't do on a touch screen.
 import { useEffect, useRef, useState } from 'react'
 import { FiMinus, FiPlus, FiX } from 'react-icons/fi'
 

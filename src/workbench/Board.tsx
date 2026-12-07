@@ -7,14 +7,17 @@ import { FaGithub, IconLinks, MGKIcon } from './icons'
 import {
   Brief, Browser, Callout, Frame, IMG, IPhone, MacBook, Note, Shot, SlotBox, Tile, Title,
 } from './parts'
-import { Pipeline, Stories, type HowStep } from './Skills'
+import { Pipeline, Stories } from './Skills'
 import { CV_REQUEST, LINKS, SHOW_SLOTS, type Cluster } from './stops'
 import { AppRow } from './apps'
 import { FRUNT_PARTS, FRUNT_SITE_FOCUS, FRUNT_SITE_Y, MGK_PARTS, type Part } from './products'
-import { FRUNT_SCREENS, MGK_SCREENS, phone, slide } from './screens'
+import { FRUNT_SCREENS, FRUNT_SLIDES, MGK_SCREENS, phone, slide } from './screens'
 import { SHOW_FRUNT, SHOW_MGK } from '@/case-studies/flags'
 import { CASE_BOARDS, type CaseBoard } from '@/case-studies/boards'
 import { fmtShort } from '@/case-studies/format'
+import {
+  FRUNT_BRIEF, FRUNT_CALLOUTS, HOW_STEPS, LIFTIO_SCREENS, LIFT_DECISION, OTHER_WORK, SIGNOFF, STUDIO, STUDIO_STORY, THREADS,
+} from './content'
 import {
   BUILDING_FROM, CERTIFICATES, CERT_ISSUER, LSBU, MOVED_TO_UK, OU, OU_STATUS, PRETORIA, RESTAURANT, monthYear, type When,
 } from '@/data/path'
@@ -142,31 +145,18 @@ function Frunt() {
   return (
     <>
       <Title c="frunt" x={1760} y={0} size={600} bg style={{ textTransform: 'none', letterSpacing: '-.04em' }}>frunt</Title>
-      <Brief c="frunt" x={1790} y={250} w={450}
-        problem="Restaurants have their rules written down. Staff don't read them."
-        story="I saw it working behind a bar: training was a compliance module that ticked a box, and finding an answer meant flipping through spec sheets or asking a manager again."
-        steps={[
-          'A manager uploads the documents the restaurant already has.',
-          'frunt turns them into short courses on staff phones.',
-          'Staff ask in plain words; every answer names the document it came from.',
-        ]}
-        facts="For independent restaurants · built and run solo · live since June 2026" />
+      <Brief c="frunt" x={1790} y={250} w={450} {...FRUNT_BRIEF} />
       <Browser c="frunt" x={1790} y={FRUNT_SITE_Y} w={450} url="https://frunthospitality.com/" img="site-frunt-long" iw={720} ih={3700}
         alt="frunthospitality.com, the frunt website" caption="Website · hover to scroll" long focus={FRUNT_SITE_FOCUS} />
-      <MacBook c="frunt" id="frunt-a" label="Manager web app" x={2250} y={430} w={1400} slides={[
-        { ...slide(FRUNT_SCREENS.home), bg: '#ece5d7', title: 'Home' },
-        { ...slide(FRUNT_SCREENS.ask), bg: '#ece5d7', title: 'Answers',
-          // The redline is measured on the saved screenshot, so a new capture drops it.
-          overlay: FRUNT_SCREENS.ask.fromFeed ? undefined : <><div className="redline" style={{ left: '28.5%', top: '58.7%', width: '22.2%', height: '7.7%' }} /><div className="tag" style={{ left: '28.5%', top: '68%' }}>↑ Every answer cites its source</div></> },
-        { ...slide(FRUNT_SCREENS.documents), bg: '#ece5d7', title: 'Documents' },
-        { ...slide(FRUNT_SCREENS.training), bg: '#ece5d7', title: 'Training' },
-      ]} />
-      <Callout c="frunt" n="01" title="Ask" x={3720} y={400} w={332} h={240}>
-        Staff ask in plain words, in the app or on WhatsApp. Every answer lists the documents it came from, so a manager can check it.
-      </Callout>
-      <Callout c="frunt" n="02" title="Training" x={4090} y={400} w={332} h={240}>
-        Short courses built from the restaurant&apos;s own documents, not a generic module. Each one finished is recorded, with the date it&apos;s due again.
-      </Callout>
+      <MacBook c="frunt" id="frunt-a" label="Manager web app" x={2250} y={430} w={1400} slides={FRUNT_SLIDES.map(({ screen: s, title }) => ({
+        ...slide(s), bg: '#ece5d7', title,
+        // The redline is measured on the saved screenshot, so a new capture drops it.
+        overlay: s === FRUNT_SCREENS.ask && !s.fromFeed
+          ? <><div className="redline" style={{ left: '28.5%', top: '58.7%', width: '22.2%', height: '7.7%' }} /><div className="tag" style={{ left: '28.5%', top: '68%' }}>↑ Every answer cites its source</div></>
+          : undefined,
+      }))} />
+      <Callout c="frunt" n={FRUNT_CALLOUTS.ask.n} title={FRUNT_CALLOUTS.ask.title} x={3720} y={400} w={332} h={240}>{FRUNT_CALLOUTS.ask.text}</Callout>
+      <Callout c="frunt" n={FRUNT_CALLOUTS.training.n} title={FRUNT_CALLOUTS.training.title} x={4090} y={400} w={332} h={240}>{FRUNT_CALLOUTS.training.text}</Callout>
       <IPhone c="frunt" x={3720} y={673} w={332} {...phone(FRUNT_SCREENS.staffAsk)} />
       <IPhone c="frunt" x={4090} y={673} w={332} {...phone(FRUNT_SCREENS.staffTraining)} />
       <Parts c="frunt" prefix="ft" parts={FRUNT_PARTS} x0={1790} y0={1480} />
@@ -184,17 +174,14 @@ function MgkFitness() {
     <>
       <Title c="mgk" x={1760} y={2100} size={220}>MGK</Title>
       <Title c="mgk" x={2130} y={2225} size={330} outline xl>Fitness</Title>
-      <IPhone c="mgk" x={1780} y={2590} w={260} img="liftio-home" iw={560} ih={1212} alt="Liftio 1.4 home screen" caption="Liftio 1.4 · React Native" />
-      <IPhone c="mgk" x={2060} y={2650} w={260} img="liftio-tracking" iw={560} ih={1212} alt="Liftio 1.4 workout tracking" />
-      <IPhone c="mgk" x={2340} y={2590} w={260} img="liftio-detail" iw={560} ih={1212} alt="Liftio 1.4 exercise detail with a progress chart" />
+      <IPhone c="mgk" x={1780} y={2590} w={260} {...LIFTIO_SCREENS[0]} caption="Liftio 1.4 · React Native" />
+      <IPhone c="mgk" x={2060} y={2650} w={260} {...LIFTIO_SCREENS[1]} />
+      <IPhone c="mgk" x={2340} y={2590} w={260} {...LIFTIO_SCREENS[2]} />
       <IPhone c="mgk" x={2820} y={2590} w={260} {...phone(MGK_SCREENS.liftLog)} caption="Lift · Flutter" />
       <IPhone c="mgk" x={3100} y={2650} w={260} {...phone(MGK_SCREENS.liftPlan)} />
       <IPhone c="mgk" x={3600} y={2590} w={260} {...phone(MGK_SCREENS.runRecord)} caption="Run · Flutter" />
       <IPhone c="mgk" x={3880} y={2650} w={260} {...phone(MGK_SCREENS.runPlan)} />
-      <Note c="mgk" x={2820} y={3305} w={780} kicker="Decision 0001 · accepted 17 Aug 2026"
-        quote={'"Retiring a live record to avoid an untidy string is paying a real cost for a cosmetic one."'}>
-        Liftio is replaced, not relaunched.
-      </Note>
+      <Note c="mgk" x={2820} y={3305} w={780} kicker={LIFT_DECISION.kicker} quote={LIFT_DECISION.quote}>{LIFT_DECISION.text}</Note>
       {SHOW_SLOTS && !SHOW_MGK && <SlotBox c="mgk" x={3650} y={3290} w={470} h={200} title="Case study" />}
       {SHOW_SLOTS && !SHOW_MGK && <SlotBox c="mgk" x={4150} y={3290} w={470} h={200} title="What I learnt" />}
       {SHOW_MGK && <BuildTimeline board={CASE_BOARDS.mgkfitness} c="mgk" x={3620} y={3310} />}
@@ -213,32 +200,17 @@ function OtherWork() {
     <>
       <Title c="other" x={120} y={1370} size={170}>Other</Title>
       <Title c="other" x={420} y={1480} size={260} outline>Work</Title>
-      <Shot c="other" x={130} y={1770} w={470} img="ledger" iw={1000} ih={621} alt="Ledger finance dashboard" nm="Ledger · web app" ln="Business finance dashboard with AI transaction entry." />
-      <Shot c="other" x={645} y={1770} w={470} img="msa" iw={1000} ih={625} alt="MSA architecture portfolio" nm="MSA · client site" ln="Portfolio for an architecture student." />
-      <Shot c="other" x={1160} y={1770} w={470} img="redcross" iw={1000} ih={625} alt="Red Cross Reigate pub site" nm="Red Cross · client site" ln="Landing page for a pub in Reigate." />
-      <Shot c="other" x={130} y={2240} w={470} img="youtube" iw={1000} ih={474} alt="YouTube clone home feed" nm="YouTube clone · practice" ln="Full-stack video platform with auth." />
-      <Shot c="other" x={645} y={2240} w={470} img="netflix" iw={800} ih={500} alt="Netflix clone home" nm="Netflix clone · practice" ln="State management, layer by layer." />
-      <IPhone c="other" x={1160} y={2240} w={144} img="footy" iw={400} ih={831} alt="FootyScores app, live Premier League scores"
-        below={{ nm: 'FootyScores', ln: 'Live scores, React Native + Node.' }} />
+      {/* Three columns of equal 16:10 boxes; FootyScores is a phone app, so it stands in an iPhone. */}
+      {OTHER_WORK.map((o, k) => {
+        const x = 130 + (k % 3) * 515, y = 1770 + Math.floor(k / 3) * 470
+        return o.phone
+          ? <IPhone key={o.img} c="other" x={x} y={y} w={144} img={o.img} iw={o.iw} ih={o.ih} alt={o.alt} below={{ nm: o.nm, ln: o.ln }} />
+          : <Shot key={o.img} c="other" x={x} y={y} w={470} img={o.img} iw={o.iw} ih={o.ih} alt={o.alt} nm={o.nm} ln={o.ln} />
+      })}
     </>
   )
 }
 
-/** The close of the tour: each chapter told as the problem that started it. */
-const THREADS = [
-  { ch: '01 · frunt', problem: "Restaurants write their rules down. Staff don't read them.", answer: 'I saw it working the floor, so I built frunt.' },
-  { ch: '02 · MGKFitness', problem: 'My running apps cost about £25 a month, and felt like games.', answer: 'So I built Run, and rebuilt my gym app as Lift.' },
-  { ch: '04 · How I work', problem: 'AI writes code fast, and it can be confidently wrong.', answer: 'So I built checks for it. Each one is a skill, tested and public.' },
-]
-
-/** The business behind the software. Each part can be checked in public: Companies House, the store
- * listings and the products' own legal pages. Facts that don't go stale only: no store statuses here. */
-const STUDIO = [
-  { k: 'Company', b: 'MGKCodes Ltd', p: 'Registered in England and Wales, no. 17035502.' },
-  { k: 'Stores', b: 'Its own listings', p: 'The seller on the App Store and the developer on Google Play.' },
-  { k: 'Billing', b: 'Its own payments', p: 'Stripe for frunt, the app stores for Run and Lift.' },
-  { k: 'Legal', b: 'Its own policies', p: "Named in every product's privacy policy, and in frunt's terms." },
-]
 /** Where the studio's row starts, under the sign-off; its site is seven columns wide, the story five. */
 const STUDIO_Y = 3890
 
@@ -256,7 +228,7 @@ function About() {
       ))}
       {/* The sign-off: why any of it gets built. */}
       <p className="signoff" data-c="about" style={{ left: 130, top: 3640, width: 1500 }}>
-        I love building things. <span>I enjoyed making every part of this site too.</span>
+        {SIGNOFF.line} <span>{SIGNOFF.more}</span>
       </p>
       {/* The studio it all ships from: its logo (in ink, so it reads in both themes) and story, its live
           site, then what's set up, on the same columns as the hero. */}
@@ -265,8 +237,8 @@ function About() {
         <MGKIcon viewBox="75.544 0 315.5 247.2" />
       </a>
       <div className="thread studio-story" data-c="about" style={{ left: 130, top: STUDIO_Y + 260, width: 611, height: 321 }}>
-        <b>An idea in 2023.<br />A company in 2026.</b>
-        <p>I registered MGKCodes Ltd on 16 February 2026. Liftio, my first App Store app, came out on 5 March. frunt and MGKFitness followed, each one a product of the company.</p>
+        <b>{STUDIO_STORY.head[0]}<br />{STUDIO_STORY.head[1]}</b>
+        <p>{STUDIO_STORY.text}</p>
       </div>
       <Browser c="about" x={765} y={STUDIO_Y} w={865} url="https://mgkcodes.com/" img="site-mgkcodes-long" iw={720} ih={4553}
         alt="mgkcodes.com, the MGKCodes website" caption="Website · hover to scroll" long focus={`745,${STUDIO_Y - 50},905,651`} />
@@ -375,15 +347,6 @@ export const HOW = {
   left: 1790, right: 3230, w: 1380, pipeY: 4480,
   story: { y: 4250, h: 480, gap: 30 },
 }
-
-const HOW_STEPS: HowStep[] = [
-  { step: 'plan', n: '01', title: 'Plan', text: "Every screen laid out on one board, each with what it's for.", ev: 'e.g. Lift screen board, v11' },
-  { step: 'decide', n: '02', title: 'Decide', text: 'Big calls written down with the reasoning, so they can be checked.', ev: 'e.g. Decision 0001',
-    note: { label: 'Decision records', text: 'What I chose, the obvious alternative, what it costs, and what would change my mind.' } },
-  { step: 'build', n: '03', title: 'Build', text: 'AI does the typing. My own skills library sets how it works.', ev: 'e.g. github.com/MattKay02/skills' },
-  { step: 'check', n: '04', title: 'Check', text: 'Screens checked by eye, design reviews, a build check on every PR, and most of my skills.', ev: 'e.g. 19 findings, 30 Sept review' },
-  { step: 'ship', n: '05', title: 'Ship', text: 'Store submissions with a written record of what went out.', ev: 'e.g. Run 1.0, 2 Oct 2026' },
-]
 
 function HowIWork() {
   return (

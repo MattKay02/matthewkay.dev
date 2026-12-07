@@ -1,6 +1,6 @@
 // The skills library as data: the committed snapshots of the skills repo's skills.json
 // and tests.json, and the helpers shared by the board (Skills.tsx, which swaps in the
-// live files) and the text versions of the site (TourText, /llms.txt). No 'use client',
+// live files), the phone page and the text versions of the site (/llms.txt). No 'use client',
 // so server code can call these.
 import snapshot from '@/data/skills.json'
 import testsSnapshot from '@/data/skill-tests.json'

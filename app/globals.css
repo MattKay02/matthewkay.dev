@@ -660,3 +660,187 @@ html.stepped .cap { overscroll-behavior: contain; }
 .xp-wait { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font: 500 13px/1 var(--mono); color: var(--muted); }
 .ctas.explore { display: none; }
 @media (hover: none) and (pointer: coarse) { .ctas.explore { display: flex; } }
+
+/* ---------- the phone page (PhonePage.tsx) ----------
+   Everywhere but phones it's the tour's text version: visually hidden, read by screen readers and
+   crawlers. Its pictures, copy rows and buttons are hidden outright there, so nothing loads or takes focus. */
+.pp { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.pp img, .pp figure, .pp svg, .pp .story-img, .pp .mail, .pp .pp-gh-grid, .pp-only { display: none; }
+.pp .pp-name { display: none; } /* the board's h1 names the page there */
+
+/* Phones (PHONE_MQ in PhonePage.tsx): the page replaces the board. Sizes are in rem, so the phone's own
+   text size setting scales them: body 1rem, nothing under .75rem (12px). */
+@media (hover: none) and (pointer: coarse) and (max-width: 760px), (hover: none) and (pointer: coarse) and (max-height: 500px) {
+  #track, .stage, .you, .cap, .mini { display: none; }
+  html { scroll-padding-top: calc(4.5rem + env(safe-area-inset-top, 0px)); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  .pp {
+    position: static; width: auto; height: auto; margin: 0 auto; overflow: visible; clip: auto; white-space: normal;
+    max-width: 40rem; padding: calc(56px + 1.5rem + env(safe-area-inset-top, 0px)) 20px calc(3rem + env(safe-area-inset-bottom, 0px));
+    font: 400 1rem/1.6 var(--body); color: var(--text2); overflow-wrap: anywhere;
+  }
+  .pp img, .pp figure, .pp .pp-name { display: block; }
+  .pp svg { display: inline-block; }
+  .pp .story-img { display: block; }
+  .pp .mail { display: flex; }
+  .pp .pp-gh-grid { display: flex; }
+  .pp-only { display: flex; }
+  .pp-text-only { display: none; }
+  .pp p { margin: 0; }
+  .pp ol, .pp ul { margin: 0; padding: 0; list-style: none; }
+  .pp a { color: inherit; }
+  .pp .k, .pp-sub, .pp-kick, .pp .layers > span { display: block; font: 500 .8125rem/1.3 var(--label); letter-spacing: var(--label-track); text-transform: var(--label-case); color: var(--muted); }
+  .pp .btn { max-width: 100%; padding: .8rem 1.15rem; font-size: .9375rem; white-space: normal; text-align: left; }
+  .pp .ctas { gap: .5rem; }
+  .pp .apps { gap: .875rem; padding-top: 1rem; }
+  .pp .app-meta b { font-size: 1rem; }
+  .pp .app-st { font-size: .8125rem; }
+  .pp .app-links a { width: 2.5rem; height: 2.5rem; }
+  .pp .layers a { padding: .6rem .85rem; font-size: .875rem; }
+  .pp .layers > div { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px; padding: 0 20px; scrollbar-width: none; }
+  .pp .layers > div::-webkit-scrollbar { display: none; }
+  .pp .layers a { flex: none; }
+  .pp .calls li { font-size: 1rem; }
+  .pp .calls li::before { font-size: .75rem; }
+
+  /* The hero: the photo as a selected frame, the name as the board's two-line heading. */
+  .pp-hero { display: flex; flex-direction: column; gap: 1.25rem; }
+  .pp-photo { position: relative; width: min(11rem, 60vw); aspect-ratio: 4 / 5; margin: .5rem 0 2.75rem 7px; }
+  .pp-photo .sz { font-size: .75rem; }
+  .pp-name { margin: 0; font: var(--ttl-weight) min(4rem, 17vw)/.9 var(--display); letter-spacing: var(--ttl-track); text-transform: var(--ttl-case); color: var(--strong); }
+  .pp-name span { display: block; margin-left: 1.1em; color: var(--ttl2); }
+  .pp-lead { font: var(--ttl-weight) 1.5rem/1.2 var(--display) !important; letter-spacing: -.02em; color: var(--strong); text-wrap: balance; }
+  .pp-gh { display: flex; flex-direction: column; gap: .6rem; padding-top: 1rem; border-top: 1px solid var(--line); text-decoration: none; }
+  .pp-gh-grid { gap: 2px; }
+  .pp-gh-grid > span { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .pp-gh-grid i { display: block; aspect-ratio: 1; border-radius: 1.5px; }
+  .pp-gh-cap { font: 500 .875rem/1.3 var(--label); color: var(--text2); }
+  .pp-gh-cap b { font-weight: 600; color: var(--strong); font-variant-numeric: tabular-nums; }
+  .pp-hero .icon-links { padding-top: .25rem; }
+
+  /* Chapters open like the board's frames: the label, then the two-line heading. */
+  .pp-ch { margin-top: 4.5rem; padding-top: 1.25rem; border-top: 1px solid var(--outline); }
+  .pp-ch h2 { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: .25em; margin: .75rem 0 0; font: var(--ttl-weight) min(3.25rem, 14vw)/.92 var(--display); letter-spacing: var(--ttl-track); text-transform: var(--ttl-case); color: var(--strong); }
+  .pp-ch h2 img { width: .92em; height: .92em; margin: 0 .25rem .2rem 0; border-radius: 22%; box-shadow: var(--ring); }
+  .pp-ch h2 .o { flex-basis: 100%; margin-left: 1.1em; color: var(--ttl2); }
+  .pp-sec { margin-top: 2.75rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  .pp-sec > .pp-sub + h3 { margin-top: -.75rem; }
+  .pp-sec h2, .pp-sec h3 { margin: 0; font: var(--ttl-weight) 1.625rem/1.15 var(--display); letter-spacing: -.02em; color: var(--strong); text-wrap: balance; }
+  .pp-body { margin-top: -.25rem !important; text-wrap: pretty; }
+  .pp-sec.pp-all { padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--colfill); }
+  .pp-sec.pp-all h2 { font-size: 1.25rem; }
+
+  /* Devices, as on the board but lit (.on): the whole page is the current stop. */
+  .pp .dev > figcaption { position: static; padding-top: .6rem; white-space: normal; font-size: .8125rem; }
+  .pp .dv .scr img { filter: none; }
+  .pp-media { display: flex; flex-direction: column; gap: .75rem; }
+  .pp-cap { font: 500 .8125rem/1.3 var(--label); letter-spacing: var(--label-track); text-transform: var(--label-case); color: var(--muted); }
+  .pp-mac { margin-inline: -.5rem; }
+  .pp-tabs { gap: .4rem; flex-wrap: wrap; }
+  .pp-tabs button { padding: .55rem .85rem; border: 1px solid var(--line); border-radius: var(--r-btn); font: 500 .875rem/1 var(--label); color: var(--text2); }
+  .pp-tabs button.is-on { background: var(--strong); border-color: var(--strong); color: var(--bg); }
+  .pp-phones { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px; scrollbar-width: none; }
+  .pp-phones::-webkit-scrollbar { display: none; }
+  .pp-phones .pp-phone { flex: 0 0 58%; scroll-snap-align: center; }
+  .pp-one { width: 66%; margin-inline: auto; display: flex; flex-direction: column; gap: 1.5rem; }
+  .pp-one.small { width: 42%; margin-inline: 0; }
+  /* A numbered note over a phone screen, its leader line running down to it. */
+  .pp-call { position: relative; display: flex; flex-direction: column; gap: .5rem; }
+  .pp-call header { display: flex; align-items: center; gap: .6rem; }
+  .pp-call header b { flex: none; width: 1.75rem; height: 1.75rem; display: grid; place-items: center; border-radius: 50%; background: var(--strong); color: var(--bg); font: 600 .75rem/1 var(--mono); }
+  .pp-call header span { font: var(--ttl-weight) 1.25rem/1 var(--display); color: var(--strong); }
+  .pp-call p { padding-left: 2.35rem; }
+  .pp-one .pp-call { margin-right: calc(-17 / 66 * 100%); } /* from the phone's left edge to the page's right */
+  .pp-call::after { content: ""; position: absolute; left: calc(.875rem - .75px); top: 2rem; bottom: -1.5rem; width: 1.5px; background: var(--strong); }
+
+  /* Cards: frunt's brief, the parts, the decision note. */
+  .pp-brief, .pp-note, .pp-parts li, .pp-stories li, .pp-threads li { padding: 1.1rem 1.2rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: .875rem; }
+  .pp-brief { display: flex; flex-direction: column; gap: .75rem; }
+  .pp-brief ol { display: grid; gap: .6rem; counter-reset: step; }
+  .pp-brief li { position: relative; padding-left: 2rem; counter-increment: step; color: var(--text); }
+  .pp-brief li::before { content: "0" counter(step); position: absolute; left: 0; top: .15rem; font: 500 .8125rem/1.4 var(--mono); color: var(--muted); }
+  .pp-facts { padding-top: .75rem; border-top: 1px solid var(--line); font: 500 .8125rem/1.5 var(--mono); color: var(--muted); }
+  .pp-note { margin: 0; display: flex; flex-direction: column; gap: .5rem; }
+  .pp-note p { font: var(--ttl-weight) 1.25rem/1.25 var(--display); color: var(--strong); }
+  .pp-note .q { font: 400 1rem/1.5 var(--body); color: var(--text2); }
+  .pp-parts { display: grid; gap: .75rem; }
+  .pp-parts li { display: flex; flex-direction: column; gap: .4rem; }
+  .pp-parts header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; }
+  .pp-parts .ix { font: 500 .8125rem/1 var(--mono); color: var(--muted); }
+  .pp-parts b { font: var(--ttl-weight) 1.25rem/1.1 var(--display); color: var(--strong); }
+  .pp-parts .st { margin-left: auto; display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; font: 500 .8125rem/1 var(--label); font-style: normal; color: var(--muted); }
+  .pp-parts .st::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; border: 1.5px solid var(--strong); }
+  .pp-parts .st.live::before { background: var(--strong); }
+  .pp-parts .tech, .pp-ev { font: 500 .8125rem/1.4 var(--mono); color: var(--muted); }
+
+  /* A case study's milestones, as the board's ruler list. */
+  .pp-ms { display: flex; flex-direction: column; gap: .5rem; }
+  .pp-ms li { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); overflow-wrap: anywhere; gap: .75rem; padding: .55rem 0; border-top: 1px solid var(--line); }
+  .pp-ms time { font: 500 .875rem/1.6 var(--mono); color: var(--strong); }
+
+  /* Other work: equal 16:10 boxes, one a row. */
+  .pp-shots { display: grid; gap: 1.75rem; }
+  .pp-shots li { display: flex; flex-direction: column; gap: .3rem; }
+  .pp-shot { margin: 0 0 .5rem; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-art); background: var(--surface); }
+  .pp-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .pp-shots b { font: 600 1rem/1.3 var(--body); color: var(--strong); }
+  .pp-shots li > span { color: var(--text2); }
+
+  /* How I work: the five steps, each skill under its step, then three stories. */
+  .pp-steps { display: grid; gap: 1.75rem; }
+  .pp-steps > li { display: flex; flex-direction: column; gap: .4rem; }
+  .pp-steps header { display: flex; align-items: center; gap: .6rem; }
+  .pp-steps header b { flex: none; width: 1.75rem; height: 1.75rem; display: grid; place-items: center; border-radius: 50%; background: var(--strong); color: var(--bg); font: 600 .75rem/1 var(--mono); }
+  .pp-steps h4 { margin: 0; font: var(--ttl-weight) 1.375rem/1 var(--display); color: var(--strong); }
+  .pp-skills { display: grid; gap: .6rem; margin-top: .5rem !important; padding-left: 2.35rem !important; }
+  .pp-skills li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .6rem; row-gap: .2rem; padding: .75rem .9rem; border: 1px solid var(--line); border-radius: .75rem; }
+  .pp-skills b { font: 600 1rem/1.3 var(--body); color: var(--strong); }
+  .pp-skills a, .pp-stories b a { font: 500 .8125rem/1.3 var(--mono); color: var(--muted); text-decoration: none; }
+  .pp-skills p { flex-basis: 100%; }
+  .pp-skills em, .pp-stories em { display: inline-flex; align-items: center; gap: .35rem; font: 500 .75rem/1.3 var(--label); font-style: normal; color: var(--muted); }
+  .pp-skills em::before, .pp-stories em::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--strong); }
+  .pp-skills em.none::before, .pp-stories em.none::before { background: none; border: 1.5px solid var(--muted); }
+  .pp-install { display: flex; flex-direction: column; gap: .6rem; padding: 1rem 1.1rem; border: 1px dashed var(--outline); border-radius: .875rem; }
+  .pp-install > a { font: 500 .875rem/1.3 var(--mono); text-decoration: none; color: var(--text2); }
+  .pp-stories { display: grid; gap: 1rem; }
+  .pp-stories li { display: flex; flex-direction: column; gap: .5rem; }
+  .pp-stories .k:not(:first-child) { margin-top: .5rem; }
+  .pp-prob { font: var(--ttl-weight) 1.25rem/1.25 var(--display); color: var(--strong); }
+  .pp-stories b { font: 600 1.0625rem/1.3 var(--body); color: var(--strong); }
+  .pp-stories .story-img { margin-top: .25rem; }
+  .pp-flow li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: .5rem; padding: .4rem 0; border-top: 1px solid var(--line); }
+  .pp-flow span { font: 500 .8125rem/1.6 var(--mono); color: var(--muted); }
+
+  /* About: the threads, the sign-off, the studio, the path. */
+  .pp-threads { display: grid; gap: .75rem; }
+  .pp-threads li { display: flex; flex-direction: column; gap: .5rem; }
+  .pp-threads b { font: var(--ttl-weight) 1.375rem/1.2 var(--display); letter-spacing: -.01em; color: var(--strong); text-wrap: balance; }
+  .pp-signoff { padding-top: 1rem; border-top: 1px solid var(--outline); font: var(--ttl-weight) 1.5rem/1.2 var(--display); color: var(--strong); }
+  .pp-signoff span { color: var(--ttl2); }
+  .pp-studio { display: flex; flex-direction: column; gap: .75rem; }
+  .pp-logo { width: 8rem; color: var(--strong); }
+  .pp-logo svg { display: block; width: 100%; height: auto; }
+  .pp-studio b { font: var(--ttl-weight) 1.5rem/1.2 var(--display); color: var(--strong); }
+  .pp-browser { margin: 0; box-shadow: none; }
+  .pp-browser .bw-bar { height: 2.25rem; }
+  .pp-browser .bw-bar span { font-size: .75rem; height: 1.5rem; }
+  .pp-browser .bw-scr img { filter: none; }
+  .pp-facts-list { display: grid; gap: 0; margin: 0; }
+  .pp-facts-list div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: .75rem; padding: .7rem 0; border-top: 1px solid var(--line); }
+  .pp-facts-list dt { font: 500 .8125rem/1.6 var(--label); color: var(--muted); }
+  .pp-facts-list dd { margin: 0; }
+  .pp-facts-list dd b { color: var(--strong); font-weight: 600; }
+  .pp-path { display: grid; }
+  .pp-path li { position: relative; display: flex; flex-direction: column; gap: .15rem; padding: 0 0 1.1rem 1.5rem; border-left: 2px solid var(--strong); }
+  .pp-path li::before { content: ""; position: absolute; left: -7px; top: .3rem; width: 12px; height: 12px; border-radius: 50%; background: var(--strong); }
+  .pp-path li.next { border-left-style: dashed; padding-bottom: 0; }
+  .pp-path li.next::before { background: var(--bg); border: 2px solid var(--strong); }
+  .pp-path time { font: 500 .875rem/1.4 var(--mono); color: var(--strong); }
+  .pp-path a { color: var(--strong); text-decoration: underline; text-decoration-color: var(--outline); text-underline-offset: .2em; }
+  .pp-path a svg { vertical-align: -.1em; }
+
+  .pp-contact { display: flex; flex-direction: column; gap: 1rem; }
+  .pp-contact .mail code { font-size: 1rem; }
+  .pp-foot { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .875rem; color: var(--muted); }
+  .pp-foot a { text-decoration: none; color: var(--text2); }
+}

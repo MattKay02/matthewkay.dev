@@ -41,10 +41,10 @@ export function useSkills() {
 
 type Box = { x: number; y: number; w: number; h: number }
 const at = ({ x, y, w, h }: Box) => ({ left: x, top: y, width: w, height: h })
-const source = (name: string) => `${SKILLS_REPO}/tree/main/${name}`
+export const source = (name: string) => `${SKILLS_REPO}/tree/main/${name}`
 
 /** A skill's evidence image: real output, in both looks. Only the current look's file loads. */
-function Evidence({ name, ev }: { name: string; ev: NonNullable<Skill['evidence']> }) {
+export function Evidence({ name, ev }: { name: string; ev: NonNullable<Skill['evidence']> }) {
   const alt = ev.caption ?? `${name} output`
   return (
     <div className={`story-img${ev.dark ? ' two' : ''}`}>
@@ -145,7 +145,7 @@ export function Pipeline({ steps, x, y, w }: { steps: HowStep[]; x: number; y: n
 // ---------- the stories ----------
 
 /** The problem a skill came from: its own line, else the first sentence of its `why`. */
-const problemOf = (s: Skill) => s.problem ?? s.why?.match(/^.*?[.!?](\s|$)/)?.[0].trim()
+export const problemOf = (s: Skill) => s.problem ?? s.why?.match(/^.*?[.!?](\s|$)/)?.[0].trim()
 
 function StoryCard({ s, i, tests, ...box }: Box & { s: Skill; i: number; tests: Tests }) {
   const problem = problemOf(s)
