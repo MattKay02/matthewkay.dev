@@ -31,11 +31,19 @@ try {
   for (const theme of ['light', 'dark']) {
     await page.evaluate((t) => { document.documentElement.dataset.theme = t }, theme)
     await page.evaluate(() => document.fonts.ready)
-    // Every image that shows has to have arrived, including the live ones from GitHub.
-    await page.waitForFunction(() => [...document.querySelectorAll('.world img')]
-      .filter((i) => getComputedStyle(i).display !== 'none' && i.offsetParent)
-      .every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 30000 }).catch(() => console.warn(`board-${theme}: some images had not loaded`))
-    await page.waitForTimeout(300)
+    // Every image that shows has to be drawn, including the live ones from the products' sites.
+    // Arrived isn't enough: the board's images decode asynchronously, so the page can paint
+    // before they're ready, and the first picture (light) came out with blank phone screens.
+    // decode() waits for each to arrive and be decoded; two frames later it has been painted.
+    const failed = await page.evaluate(async () => {
+      const shown = [...document.querySelectorAll('.world img')].filter((i) => getComputedStyle(i).display !== 'none' && i.offsetParent)
+      for (const i of shown) i.loading = 'eager'
+      const late = new Promise((r) => setTimeout(r, 30000))
+      const ok = await Promise.all(shown.map((i) => Promise.race([i.decode().then(() => true, () => false), late.then(() => false)])))
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
+      return shown.filter((_, k) => !ok[k]).map((i) => i.currentSrc || i.src)
+    })
+    if (failed.length) console.warn(`board-${theme}: ${failed.length} image(s) didn't load:\n  ${failed.join('\n  ')}`)
     const target = join(outDir, `board-${theme}.jpg`)
     await page.screenshot({ path: target, type: 'jpeg', quality: 80 })
     if (!process.env.CI) await copyFile(target, join(root, 'public', `board-${theme}.jpg`))
