@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   // Dev only: lets an iPhone open the dev server over its own Personal Hotspot (always 172.20.10.x).
   allowedDevOrigins: ['172.20.10.*'],
+  // No AGENTS.md: CLAUDE.md is this repo's only instructions file for AI tools,
+  // and keeps Next's note about its bundled docs by hand (Matthew, 7 Dec 2026).
+  agentRules: false,
+  experimental: { agentUpgrade: false },
 }
 
 export default nextConfig

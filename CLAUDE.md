@@ -438,12 +438,11 @@ with a hover title and an `aria-label`. The dashed case-study placeholders are h
 Matthew Kay · github.com/MattKay02 · mgkcodes.com · mattykay2002@gmail.com ·
 linkedin.com/in/matthew-kay- · x.com/matthewkaydev
 
-<!-- BEGIN:nextjs-agent-rules -->
-
 # This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+Next.js wrote this note here until 16.5; from 16.5 `next dev` writes it to an AGENTS.md instead.
+This repo turns that off (`agentRules: false` and `experimental.agentUpgrade: false` in
+`next.config.ts`; Matthew, 7 Dec 2026), so CLAUDE.md stays the only instructions file and this
+note is kept by hand. Don't commit an AGENTS.md.
