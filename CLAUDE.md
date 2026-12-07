@@ -280,13 +280,13 @@ the `MattKay02/frunt` README at `/work/frunt/`. `/work/frunt/` joins the sitemap
 `CaseStudy` (`types.ts`) takes several `apps`, its own `figures`, `shot` and `source`, and every
 study's stop is `extra: 'case'` with a `study` slug into `CASE_BOARDS` (`boards.ts`).
 
-- **A draft until two things are true** (`MGK_PUBLISHED` in `flags.ts`): Matthew approves the copy
-  (`MGK_APPROVED`, true: Matthew read and approved it on 29 Oct 2026), and the coach checks AI
-  consent at the server for **both** apps. Its consent card says so, and Matthew chose to wait for
-  both (27 Oct). `npm run mgk` reads `CONSENT_KEYS` in `supabase/functions/coach/consent.ts` on
-  mgk-fitness's `main`: Run's check went live in production on 27 Oct (coach v37,
-  MGKCodes/mgk-fitness#9) but reaches `main` with the next release; Lift's comes with Lift 2.0.1
-  (MGKCodes/mgk-fitness#10). Once both are on `main`, the next build publishes it.
+- **Published** (`MGK_PUBLISHED` in `flags.ts`) once two things were true: Matthew approved the
+  copy (`MGK_APPROVED`, 29 Oct 2026), and both apps' keys were in `CONSENT_KEYS` in
+  `supabase/functions/coach/consent.ts` on mgk-fitness's `main` (read by `npm run mgk`), which
+  happened on 29 Oct with Lift 2.0.1. But `main` isn't production: the coach deployed in
+  production (v37, 27 Oct) still checks Run's consent only (read 7 Dec 2026). So the consent card
+  says the server refuses without a yes for **Run** only; Lift's card line says the app asks and
+  keeps the answer on the account. Change that line once Lift's check is deployed.
 - **Matthew's rules for its copy (27 Oct):** the story starts at Run (25 Jul 2026), Liftio is
   background. Competitors' prices, never their names (re-check them). Never "I wanted one app",
   never one subscription for the suite (Run and Lift each have their own), and never that one app
@@ -449,8 +449,9 @@ with a hover title and an `aria-label`. The dashed case-study placeholders are h
 - **Case studies**: frunt is public (its passing eval reached frunt-web's `main` on 14 Oct 2026).
   Its words were last checked on 7 Dec 2026, up to ADR 0104 (a Courses card, the rota's return as
   betas and the matrix no longer called "verified" were added then).
-  MGKFitness is approved (29 Oct 2026) and waits only on Lift's consent release (see "Case studies
-  are code"). How I work next, in the same format and the same data-first way.
+  MGKFitness is public too (since 29 Oct 2026), its words last checked on 7 Dec 2026 up to Run 0050
+  and Lift 0006 (see "Case studies are code"). How I work next, in the same format and the same
+  data-first way.
 - **How I work** is a first idea. **About** was rewritten on 19 Nov 2026 as the tour's close, from
   Matthew's answers: building is his passion (this site included), each chapter as the problem that
   started it, MGKCodes as one person doing every layer, no hobby photos, nothing about job-hunting

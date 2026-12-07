@@ -82,7 +82,7 @@ export default function CaseStudySheet({ study }: { study: CaseStudy }) {
           <div className="cs-card" key={d.title}>
             <header>
               <h3>{d.title}</h3>
-              <span>{d.when}{d.adr ? ` · ADR ${d.adr}` : ''}</span>
+              <span><span>{d.when}</span>{d.adr && <> <span>· ADR {d.adr}</span></>}</span>
             </header>
             <dl>
               {d.rows.map((r) => <div key={r.label}><dt>{r.label}</dt><dd>{r.text}</dd></div>)}

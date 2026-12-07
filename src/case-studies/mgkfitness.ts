@@ -4,8 +4,11 @@
 // from stores.json via liveOn(), figures from mgk-stats.json).
 //
 // Approved by Matthew (29 Oct 2026). The Why and the lead lesson are his; the
-// rest is drafted from the mgk-fitness repo. It publishes once the coach checks
-// AI consent at the server for both apps (src/case-studies/flags.ts).
+// rest is drafted from the mgk-fitness repo. It published itself once both apps'
+// consent keys reached the coach on mgk-fitness's main (29 Oct;
+// src/case-studies/flags.ts). The coach deployed in production still checks
+// Run's only (v37, read 7 Dec 2026), so the copy claims the server check for Run
+// alone until Lift's is deployed.
 //
 // Matthew's rules for this one (27 Oct): the story starts at Run, with Liftio as
 // background. Competitors' prices, never their names (checked on the UK App
@@ -32,8 +35,8 @@ export const MGKFITNESS: CaseStudy = {
   slug: 'mgkfitness',
   name: 'MGKFitness',
   apps: ['run', 'lift'],
-  checked: '2026-10-27',
-  lastAdrRead: 'Run 0049 and Lift 0004',
+  checked: '2026-12-07',
+  lastAdrRead: 'Run 0050 and Lift 0006',
   source: 'the MGKFitness repo',
   shot: {
     src: IMG('site-mgkfitness'), w: 1280, h: 800,
@@ -99,6 +102,8 @@ export const MGKFITNESS: CaseStudy = {
     { date: '2026-10-16', text: 'Apple rejected Run\'s first version. Fixed and sent back the same day' },
     { date: '2026-10-19', text: 'Run on the App Store' },
     { date: '2026-10-27', text: 'The server refuses Run\'s coach without your yes' },
+    { date: '2026-10-30', text: 'Lift asks before its coach sends, as Run does' },
+    { date: '2026-10-30', text: 'Both apps open with a walkthrough over the real app' },
   ],
 
   decisions: [
@@ -151,12 +156,12 @@ export const MGKFITNESS: CaseStudy = {
     },
     {
       title: 'The coach asks before it sends',
-      when: '29 Sep – 27 Oct 2026',
+      when: '29 Sep – 30 Oct 2026',
       adr: 'Run 0036',
       rows: [
         { label: 'What happened', text: 'To answer, the coach sends your training to an AI provider, and some of it is health data. My privacy policy said consent was the basis, but in Run nothing asked for it: every way into the coach sent first. Apple\'s rules also ask for permission before data goes to a third-party AI.' },
         { label: 'What I chose', text: 'In Run, one gate in front of every way in: account, then permission, then price, then the coach. The screen names who receives the data, what is sent and what never is, and neither button is picked for you. Withdrawing is one row in Settings. On 27 October the server started refusing Run\'s coach without that yes too, so a client that skips the question gets nowhere.' },
-        { label: 'How it turned out', text: 'Lift\'s coach was on by default, with a switch to turn it off. Its next release asks the same question, keeps the answer on the account and has the server check it.' },
+        { label: 'How it turned out', text: 'Lift\'s coach was on by default, with a switch to turn it off. Since Lift 2.0.1, at the end of October, it asks the same question before the coach, the planner or a swap sends anything, and keeps the answer on the account.' },
       ],
     },
     {
@@ -167,6 +172,7 @@ export const MGKFITNESS: CaseStudy = {
         { label: 'What happened', text: 'Two numbering systems drifted. The build service\'s counter and TestFlight\'s numbers disagreed, so my notes\' builds 11, 12 and 13 were really 18, 19 and 20, and one release tag sat on a commit whose build had been cancelled. Nobody could say which build a tester had.' },
         { label: 'What I chose', text: 'One commit goes to both stores with one build number, kept in the code. The tag goes on the exact commit that was built. A version number is submitted once: if a review needs a new build, it ships as the next version. A script drives both stores from the terminal; it prints its plan first and changes nothing without being told to.' },
         { label: 'How it turned out', text: 'Two weeks later Apple rejected Run 1.0.0 for asking people who signed in with Apple for their name. 1.0.1 fixed it and went back the same day, and was approved and on sale on 19 October.' },
+        { label: 'Since then', text: 'Lift 2.0.1 brought a walkthrough, a new way to reorder and the coach\'s consent question, all as a patch. So on 30 October I wrote down which number moves: a fix is a patch, any new screen or feature a minor version, a redesign a major one. Run\'s walkthrough shipped as 1.1.0.' },
       ],
     },
   ],
