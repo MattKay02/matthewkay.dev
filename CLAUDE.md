@@ -68,16 +68,21 @@ pipeline, then three problems) → About (why I build, then MGKCodes, then my pa
 - **Phones get a page, not the board** (Matthew, 7 Dec 2026: two people struggled with the site on
   phones, and on a phone the board's text can't be shown bigger than about 9px). A phone is a touch
   screen up to 760px wide or 500px tall (`PHONE_MQ` in `PhonePage.tsx`, the same query at the end of
-  `globals.css`). There `PhonePage.tsx` replaces the board: every stop is a section in order (its
-  title, its body or `pbody` where the body talks about the tour, then what it shows: screens in
-  Apple's frames, lit and in colour, parts, milestones, stories), each chapter opening with the
-  board's two-line heading. The board isn't shown, its lazy images never load and the camera never
-  starts (`Workbench.tsx`). Explore the board stays, as a button. Sizes are in rem so the phone's
-  text setting scales them: body 1rem, nothing under 12px. After a change, run it at 360, 390 and
-  412px wide with touch emulation, in both themes and at 150% and 200% text: no sideways scroll,
+  `globals.css`). There `PhonePage.tsx` replaces the board, **made for skimming** (Matthew, 7 Dec
+  2026: the board lays everything out on purpose; a phone visitor skims and opens what they want).
+  Each chapter is a frame like the board's, its label on the edge: the two-line heading, one line,
+  its apps and one key screen, then a numbered row per stop showing only its headline (Other work: a
+  row per project; How I work: a row per step, then per story). A tap opens a row (native
+  `<details>`) to its words (the body, or `pbody` where the body talks about the tour) and its
+  screens, in Apple's frames, lit and in colour. Headlines alone tell the story, so keep stop titles
+  as claims. Chapter tabs stick under the top bar, follow the chapter you're in and jump on a tap.
+  The board isn't shown, its lazy images never load and the camera never starts (`Workbench.tsx`).
+  Explore the board stays, as a button. Sizes are in rem so the phone's text setting scales them:
+  body 1rem, nothing under 12px. After a change, run it at 360, 390 and 412px wide with touch
+  emulation, in both themes and at 150% and 200% text, with every row open: no sideways scroll,
   nothing under 12px. Board-only content (`content.ts`) feeds both, so a stop's words and pictures
   never drift between the two. On every other screen the page is the tour's text version: visually
-  hidden, its pictures and buttons not rendered.
+  hidden, its pictures and buttons not rendered (a closed row's words are still in the page).
 - **Tablets get the light board** (`(hover: none) and (pointer: coarse)`, wider than a phone): a board that isn't a
   GPU layer at rest, no frosted-glass blur, no wandering cursor, no fades and light shadows. iPhone
   Safari stalled and crashed on the full version (6 Oct 2026). Between stops the board flies the
